@@ -33,7 +33,7 @@ author:
     name: Sergio Belotti
     role: editor
     org: Nokia
-    email: sergio.belotti@nokia.com
+    email: s.belotti.ietf@gmail.com
   -
     name: Oscar Gonzalez de Dios
     ins: O. Gonzalez de Dios
@@ -78,7 +78,9 @@ contributor:
     org: Retired
   -
     name: Young Lee
-    org: Samsung Electronics
+    org: CRU
+    city: Seoul
+    country: South Korea
     email: younglee.tx@gmail.com
   -
     name: Carlo Perocchio
@@ -182,9 +184,9 @@ summarizes all of the substitutions that are needed.
 Please apply the following replacements:
 
 - XXXX --> the assigned RFC number for this I-D
-- YYYY --> the assigned RFC number fpr {{!I-D.ietf-teas-yang-te}}
+- YYYY --> the assigned RFC number for {{!I-D.ietf-teas-yang-te}}
 - ZZZZ --> the assigned RFC number for {{!I-D.ietf-teas-rfc8776-update}}
-- 2026-05-11 --> the actual date of the publication of this document
+- 2026-12-11 --> the actual date of the publication of this document
 
 ## Terminology
 
@@ -248,7 +250,7 @@ This document uses artwork folding {{?RFC8792}} for better formatting.
    restricted to these use cases but can be used in any other use case
    when deemed useful.
 
-   The presented uses cases have been grouped, depending on the
+   The presented use cases have been grouped, depending on the
    different underlying topologies: Packet/Optical Integration ({{poi-uc}});
    multi-domain Traffic Engineered (TE) Networks ({{md-uc}}); and Data Center
    Interconnections ({{dci-uc}}). Use cases in {{brpc-uc}} and {{hpce-uc}}
@@ -454,7 +456,7 @@ artwork-name="poi-topology-abstraction.txt"}
 ## Multi-domain TE networks {#md-uc}
 
    In this use case there are two TE domains which are interconnected
-   together by multiple inter-domains links.
+   together by multiple inter-domain links.
 
    A possible example could be a multi-domain optical network.
 
@@ -730,17 +732,17 @@ artwork-name="hierarchical-domain-topology.txt"}
 
 # Motivations
 
-   This section provides the motivation for the YANG data model defined
-   in this document.
+This section provides the motivation for the YANG data model defined
+in this document.
 
-   {{yang-motivation}} describes the motivation for a YANG data model to request
-   path computation.
+{{yang-motivation}} describes the motivation for a YANG data model to request
+path computation.
 
-   {{topo-interaction}} describes the motivation for a YANG data model which
-   complements the TE topology YANG data model defined in {{!RFC8795}}.
+{{topo-interaction}} describes the motivation for a YANG data model which
+complements the TE topology YANG data model defined in {{!RFC8795}}.
 
-   {{rpc-motivation}} describes the motivation for a YANG RPC which complements
-   the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
+{{rpc-motivation}} describes the motivation for a YANG RPC which complements
+the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
 
 ## Motivation for a YANG Model {#yang-motivation}
 
@@ -1218,19 +1220,23 @@ A-C-F (which is 80, in the worst case).
    even better metrics. Depending on the abstraction level applied by
    the server, the client may also not know the actual computed path.
 
-   The most important requirement is that the required global objectives
-   (e.g., multi-domain path metrics and constraints) are met. For this
-   reason a path verification phase is always necessary to verify that
-   the actual path that has been set up meets the global objectives (for
-   example in a multi-domain network, the resulting end-to-end path
-   meets the required end-to-end metrics and constraints).
+The most important requirement is that the required global objectives
+(e.g., multi-domain path metrics and constraints) are met. For this
+reason a path verification phase is always necessary to verify that
+the actual path that has been set up meets the global objectives (for
+example in a multi-domain network, the resulting end-to-end path
+meets the required end-to-end metrics and constraints).
 
-   In most of the cases, even if the path being set up is not exactly
-   the same as the path returned by path computation, its metrics and
-   constraints are "good enough" and the path verification passes
-   successfully. In the few corner cases where the path verification
-   fails, it is possible repeat the whole process (path computation,
-   path set-up and path verification).
+> Note: This document does not define any path verification mechanism.
+> Path verification is performed by the client using mechanisms outside
+> the scope of this document.
+
+In most of the cases, even if the path being set up is not exactly
+the same as the path returned by path computation, its metrics and
+constraints are "good enough" and the path verification passes
+successfully. In the few corner cases where the path verification
+fails, it is possible to repeat the whole process (path computation,
+path set-up and path verification).
 
    In case it is required to set up at T2 exactly the same path computed
    at T1, the RPC solution should not be used and, instead, a "compute-
@@ -1339,7 +1345,7 @@ controller.
 
    This possibility is useful when multiple paths are computed but, at
    most, only one is set up (e.g., in multi-domain path computation
-   scenario scenarios). After the selected path has been set up (e.g, in
+   scenarios). After the selected path has been set up (e.g, in
    one domain during multi-domain path set-up), all the other
    alternative computed paths can be automatically deleted by the
    underlying controller (since no longer needed). The client can also
@@ -1353,6 +1359,17 @@ controller.
    operational datastore when no path is set up and no explicit Path
    Delete RPC request is received.
 
+### Summary of YANG-Based Path Computation Mechanisms
+
+In summary, {{!RFC10057}} and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:
+
+| Mechanism | Datastore State and Lifetime | Intended Use Case |
+| :--- | :--- | :--- |
+| Stateless Path Computation RPC | None (stateless). | On-demand path computation where the server does not retain any state after returning the response. |
+| Path Computation RPC with Transient State | Temporary state in the operational datastore until the expiration timer runs out, a path is set up, or the state is explicitly deleted (see {{temp-state}}). | On-demand computation when the client may subsequently request the setup of the exact computed path. |
+| Compute-Only TE Tunnel ({{!RFC10057}}) | Persistent configuration and operational state until explicitly removed. | Continuous tracking of a computed path, automatic recomputation upon topology changes, and state change notifications without committing data-plane resources. |
+{: #yang-path-comp-comparison title="Comparison of YANG-Based TE Path Computation Mechanisms"}
+
 # Path computation and optimization for multiple paths
 
    There are use cases, where it is advantageous to request path
@@ -1364,7 +1381,7 @@ controller.
    computation, would reduce the protocol overhead and it would consume
    less resources (e.g., threads in the client and server).
 
-   In the context of a typical multi-domain TE network, there could
+   In the context of a typical multi-domain TE network, there could be
    multiple choices for the ingress/egress points of a domain and the
    Multi-Domain Controller needs to request path computation between all
    the ingress/egress pairs to select the best pair. For example, in the
@@ -1493,7 +1510,7 @@ link metric type, as defined in {{!RFC5541}}.
    secondary paths of a protected tunnel), the set of attributes that
    are intended to be configured on per-tunnel basis rather than on per-
    path basis are common to all these path requests. These attributes
-   includes both attributes which can be configured only a per-tunnel
+   include both attributes which can be configured only a per-tunnel
    basis (e.g., tunnel-name, source/destination TTP, encoding and
    switching-type) as well attributes which can be configured both on a
    per-tunnel and on a per-path basis (e.g., the te-bandwidth or the
@@ -1670,7 +1687,7 @@ path request:
 
 ## Multi-Layer Path Computation
 
-   The models supports requesting multi-layer path computation following
+   The model supports requesting multi-layer path computation following
    the same approach based on dependency tunnels, as defined in {{!I-D.ietf-teas-yang-te}}.
 
    The tunnel-attributes of a given client-layer path request can
@@ -1705,7 +1722,7 @@ path request:
 {::include ./yang/ietf-te-path-computation.yang}
 ~~~~
 {: #fig-pc-yang title="TE path computation YANG module"
-sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-05-11.yang"}
+sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-12-11.yang"}
 
 # IANA Considerations
 
@@ -1730,9 +1747,9 @@ registry group.
    Reference:    RFC XXXX
 ~~~~
 
-# Security Considerations
+# Security Considerations {#security}
 
-This section is modeled after the template described in {{Section 3.7
+This section is modeled after the template described in {{Section 3.7.1
 of ?RFC9907}}.
 
 This document describes use cases of requesting Path Computation
@@ -1740,13 +1757,20 @@ using YANG data models, which could be used at the ABNO Control
 Interface {{?RFC7491}} and/or between controllers in ACTN {{?RFC8453}}. As
 such, it does not introduce any new security considerations compared
 to the ones related to YANG specification, ABNO specification and
-ACTN Framework defined in {{!RFC7950}}, {{?RFC7491}} and {{?RFC8453}}.
+ACTN Framework defined in {{?RFC7950}}, {{?RFC7491}} and {{?RFC8453}}.
 
-The "ietf-te-path-computation" YANG module defines a data model that is
-designed to be accessed via YANG-based management protocols, such as
-NETCONF {{?RFC6241}} and RESTCONF {{?RFC8040}}. These YANG-based management
-protocols (1) have to use a secure transport layer (e.g., SSH {{?RFC4252}}, TLS {{?RFC8446}},
-and QUIC {{?RFC9000}}) and (2) have to use mutual authentication.
+The "ietf-te-path-computation" YANG module defines a YANG data model that
+is designed to be accessed via YANG-based management protocols, such
+as the Network Configuration Protocol (NETCONF) {{?RFC6241}} and
+RESTCONF {{?RFC8040}}.  These YANG-based management protocols (1) have
+to use a secure transport layer (e.g., SSH {{?RFC4253}}, TLS
+{{?RFC9846}}, and QUIC {{?RFC9000}}) and (2) have to use mutual
+authentication (e.g., for SSH, the SSH Authentication Protocol
+{{?RFC4252}}).
+
+The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in {{!I-D.ietf-teas-yang-te}}.
+The security considerations provided in {{!I-D.ietf-teas-yang-te}} are also applicable to the YANG module
+defined in this document.
 
 The Network Configuration Access Control Model (NACM) {{!RFC8341}}
 provides the means to restrict access for particular NETCONF or
@@ -1760,7 +1784,7 @@ Specifically, the following operations have particular sensitivities/ vulnerabil
 - "/te:tunnels-path-compute/te:input/te:path-compute-info/te-pc:path-request"
 
 > This list requires the computation of one or more paths. This RPC can also be used for Denial-of-service (DoS) attacks.
-> The security considerations defined in section 10.7.2 of {{!RFC5440}} also applies to the use of this RPC.
+> The security considerations defined in {{Section 10.7 of ?RFC5440}} also apply to the use of this RPC.
 > The definition of the input shaping/policing mechanisms and of their configuration is outside the scope of this document.
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/computed-paths-properties"
@@ -1769,14 +1793,19 @@ Specifically, the following operations have particular sensitivities/ vulnerabil
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:tunnel-ref" and "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:path-role"
 
-> These data nodes provide a reference where the same information provided in "te-pc:response/computed-paths-properties" is temporarily stored within the operational datastore (see {{temp-state}}). Therefore access to this information does not provide any additional security issue that the information provided with "te-pc:response/computed-paths-properties".
+> These data nodes provide a reference where the same information provided in "te-pc:response/computed-paths-properties"
+is temporarily stored within the operational datastore (see {{temp-state}}).
+Therefore access to this information does not provide any additional security issues beyond those of the information provided with "te-pc:response/computed-paths-properties".
 
 - "/te:tunnels-actions/te:input/te:tunnel-info/te:filter-type/te-pc:path-compute-transactions"
 
-> This subtree is used to request the deletion of  the transient states of computed paths (see {{temp-state}}). A malicious use of this action would have no impact on the paths carrying live traffic but it would preclude the client from using the "transient states" to request the set-up of exactly that path, if still available.
+> This subtree is used to request the deletion of the transient states of computed paths (see {{temp-state}}). A malicious use of this action would have no impact on the paths carrying live traffic but it would preclude the client from using the "transient states" to request the set-up of exactly that path, if still available.
 
-The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnel-actions" RPCs defined in {{!I-D.ietf-teas-yang-te}}. The security considerations provided in {{!I-D.ietf-teas-yang-te}} are also applicable to the YANG module
-defined in this document.
+This YANG module uses groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments.
+Refer to the Security Considerations of
+{{!I-D.ietf-teas-rfc8776-update}} and
+{{!I-D.ietf-teas-yang-te}}
+for information as to which nodes may be considered sensitive or vulnerable in network environments.
 
 --- back
 

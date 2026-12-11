@@ -1,8 +1,8 @@
-    +-- synchronization* []
+    +-- synchronization* [] {svec}?
        +-- svec
        |  +-- relaxable?      boolean
        |  +-- disjointness?   te-path-disjointness
-       |  +-- request-id*     uint32
+       |  +-- request-id*     leafref
        +-- svec-constraints
        |  +-- path-metric-bound* [metric-type]
        |     +-- metric-type    identityref
@@ -16,12 +16,13 @@
        |     +-- usage    identityref
        |     +-- names*   string
        +-- exclude-objects
-       |  +-- excludes* []
+       |  +-- exclude-object* []
        |     +-- (type)?
        |        +--:(numbered-node-hop)
        |        |  +-- numbered-node-hop
-       |        |     +-- node-id     te-node-id
-       |        |     +-- hop-type?   te-hop-type
+       |        |     +-- node-id-uri?   nw:node-id
+       |        |     +-- node-id?       te-node-id
+       |        |     +-- hop-type?      te-hop-type
        |        +--:(numbered-link-hop)
        |        |  +-- numbered-link-hop
        |        |     +-- link-tp-id    te-tp-id
@@ -29,10 +30,12 @@
        |        |     +-- direction?    te-link-direction
        |        +--:(unnumbered-link-hop)
        |        |  +-- unnumbered-link-hop
-       |        |     +-- link-tp-id    te-tp-id
-       |        |     +-- node-id       te-node-id
-       |        |     +-- hop-type?     te-hop-type
-       |        |     +-- direction?    te-link-direction
+       |        |     +-- link-tp-id-uri?   nt:tp-id
+       |        |     +-- link-tp-id?       te-tp-id
+       |        |     +-- node-id-uri?      nw:node-id
+       |        |     +-- node-id?          te-node-id
+       |        |     +-- hop-type?         te-hop-type
+       |        |     +-- direction?        te-link-direction
        |        +--:(as-number)
        |        |  +-- as-number-hop
        |        |     +-- as-number    inet:as-number
