@@ -165,7 +165,7 @@ module ietf-te-path-computation {
       "This grouping defines the information which is requested
        (e.g., metrics), in the path computation request, to be
        returned in the path computation response.";
-    list requested-metrics {
+    list requested-metric {
       key "metric-type";
       description
         "The list of the requested metrics.
@@ -201,13 +201,17 @@ module ietf-te-path-computation {
   grouping requested-state {
     description
       "Configuration for the transient state used
-       to report the computed path";
+       to report the computed path.";
     container requested-state {
       presence
         "Request temporary reporting of the computed path state";
       description
         "Configures attributes for the temporary reporting of the
-         computed path state (e.g., expiration timer).";
+         computed path state (e.g., expiration timer).
+
+        When not present, it indicates a request for a stateless
+        path computation with no reporting of computed path
+        states.";
       leaf timer {
         type uint16;
         units "minutes";
@@ -232,9 +236,7 @@ module ietf-te-path-computation {
            with the same transaction-id are automatically removed.
 
            If not specified, the transient state is removed only
-           when the timer expires (when the timer is specified)
-           or not created at all (stateless path computation,
-           when the timer is not specified).";
+           when the timer expires.";
       }
     }
   } // grouping requested-state
@@ -388,7 +390,7 @@ module ietf-te-path-computation {
     container exclude-objects {
       description
         "Resources to be excluded";
-      list excludes {
+      list exclude-object {
         description
           "List of Explicit Route Objects to always exclude
            from synchronized path computation";
@@ -403,8 +405,8 @@ module ietf-te-path-computation {
        computation requests.";
     container optimizations {
       description
-        "The objective function container that includes attributes
-         to impose when computing a synchronized set of paths";
+        "The optimizations to apply when computing a synchronized
+         set of paths.";
       choice algorithm {
         description
           "Optimizations algorithm.";
@@ -468,7 +470,10 @@ module ietf-te-path-computation {
         }
         uses te-types:generic-path-disjointness;
         leaf-list request-id {
-          type uint32;
+          type leafref {
+            path "/te:tunnels-path-compute/te:path-compute-info/"
+               + "te-pc:path-request/te-pc:request-id";
+          }
           description
             "This list reports the set of path computation
              requests that are requested to be synchronized.";
@@ -499,7 +504,9 @@ module ietf-te-path-computation {
       }
       leaf compute-priority {
         if-feature "compute-priority";
-        type uint8;
+        type uint8 {
+          range "0..7";
+        }
         default "0";
         description
           "The path computation request's priority (from 1 to 7)
@@ -548,7 +555,8 @@ module ietf-te-path-computation {
                   type leafref {
                     path "/te:tunnels-path-compute/"
                        + "te:path-compute-info/"
-                       + "te-pc:tunnel-attributes/te-pc:tunnel-name";
+                       + "te-pc:tunnel-attributes-set/"
+                       + "te-pc:tunnel-name";
                   }
                   mandatory true;
                   description
@@ -695,7 +703,6 @@ module ietf-te-path-computation {
                 container secondary-reverse-path {
                   description
                     "TE secondary reverse path";
-                  // uses te:path-preference;
                   leaf preference {
                     type uint8 {
                       range "1..255";
@@ -844,10 +851,11 @@ module ietf-te-path-computation {
       uses requested-info;
       uses requested-state;
     }
-    list tunnel-attributes {
+    list tunnel-attributes-set {
       key "tunnel-name";
       description
-        "Tunnel attributes common to multiple request paths";
+        "The list of the set of tunnel attributes common to multiple
+         request paths";
       leaf tunnel-name {
         type string;
         description
@@ -862,7 +870,7 @@ module ietf-te-path-computation {
         augment "hierarchy/dependency-tunnels" {
           description
             "Augment with the list of dependency tunnel requests.";
-          list dependency-tunnel-attributes {
+          list dependency-tunnel-attributes-set {
             key "name";
             description
               "A tunnel request entry that this tunnel request can
@@ -870,7 +878,8 @@ module ietf-te-path-computation {
             leaf name {
               type leafref {
                 path "/te:tunnels-path-compute/"
-                   + "te:path-compute-info/te-pc:tunnel-attributes/"
+                   + "te:path-compute-info/"
+                   + "te-pc:tunnel-attributes-set/"
                    + "te-pc:tunnel-name";
               }
               description
