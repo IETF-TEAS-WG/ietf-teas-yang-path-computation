@@ -116,7 +116,7 @@ Table of Contents
        3.2.3.  Complementary use of the TE topology
      3.3.  Path Computation RPC
        3.3.1.  Temporary reporting of the computed path state
-     3.4.  Summary of YANG-Based Path Computation Mechanisms
+       3.3.2.  Summary of YANG-Based Path Computation Mechanisms
    4.  Path computation and optimization for multiple paths
    5.  YANG data model for requesting Path Computation
      5.1.  Synchronization of multiple path computation requests
@@ -1398,7 +1398,7 @@ Table of Contents
       stored in the operational datastore when no path is set up and no
       explicit Path Delete RPC request is received.
 
-3.4.  Summary of YANG-Based Path Computation Mechanisms
+3.3.2.  Summary of YANG-Based Path Computation Mechanisms
 
    In summary, [RFC10057] and this document provide three complementary
    YANG-based mechanisms for requesting TE path computation, depending

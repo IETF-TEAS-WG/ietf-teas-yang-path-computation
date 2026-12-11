@@ -1247,10 +1247,10 @@ svg {
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.1">
                     <p id="section-toc.1-1.3.2.3.2.1.1"><a href="#section-3.3.1" class="auto internal xref">3.3.1</a>.  <a href="#name-temporary-reporting-of-the-" class="internal xref">Temporary reporting of the computed path state</a></p>
 </li>
-                </ul>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3.2.2">
+                    <p id="section-toc.1-1.3.2.3.2.2.1"><a href="#section-3.3.2" class="auto internal xref">3.3.2</a>.  <a href="#name-summary-of-yang-based-path-" class="internal xref">Summary of YANG-Based Path Computation Mechanisms</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
-                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-summary-of-yang-based-path-" class="internal xref">Summary of YANG-Based Path Computation Mechanisms</a></p>
+                </ul>
 </li>
             </ul>
 </li>
@@ -2767,45 +2767,45 @@ This approach is complementary and not alternative to the timer which
           </ul>
 </section>
 </div>
-</section>
-</div>
 <div id="summary-of-yang-based-path-computation-mechanisms">
-<section id="section-3.4">
-        <h3 id="name-summary-of-yang-based-path-">
-<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-summary-of-yang-based-path-" class="section-name selfRef">Summary of YANG-Based Path Computation Mechanisms</a>
-        </h3>
-<p id="section-3.4-1">In summary, <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<section id="section-3.3.2">
+          <h4 id="name-summary-of-yang-based-path-">
+<a href="#section-3.3.2" class="section-number selfRef">3.3.2. </a><a href="#name-summary-of-yang-based-path-" class="section-name selfRef">Summary of YANG-Based Path Computation Mechanisms</a>
+          </h4>
+<p id="section-3.3.2-1">In summary, <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:<a href="#section-3.3.2-1" class="pilcrow">¶</a></p>
 <span id="name-comparison-of-yang-based-te"></span><div id="yang-path-comp-comparison">
 <table class="center" id="table-2">
-          <caption>
+            <caption>
 <a href="#table-2" class="selfRef">Table 2</a>:
 <a href="#name-comparison-of-yang-based-te" class="selfRef">Comparison of YANG-Based TE Path Computation Mechanisms</a>
-          </caption>
+            </caption>
 <thead>
-            <tr>
-              <th class="text-left" rowspan="1" colspan="1">Mechanism</th>
-              <th class="text-left" rowspan="1" colspan="1">Datastore State and Lifetime</th>
-              <th class="text-left" rowspan="1" colspan="1">Intended Use Case</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">Stateless Path Computation RPC</td>
-              <td class="text-left" rowspan="1" colspan="1">None (stateless).</td>
-              <td class="text-left" rowspan="1" colspan="1">On-demand path computation where the server does not retain any state after returning the response.</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">Path Computation RPC with Transient State</td>
-              <td class="text-left" rowspan="1" colspan="1">Temporary state in the operational datastore until the expiration timer runs out, a path is set up, or the state is explicitly deleted (see <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>).</td>
-              <td class="text-left" rowspan="1" colspan="1">On-demand computation when the client may subsequently request the setup of the exact computed path.</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">Compute-Only TE Tunnel (<span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>)</td>
-              <td class="text-left" rowspan="1" colspan="1">Persistent configuration and operational state until explicitly removed.</td>
-              <td class="text-left" rowspan="1" colspan="1">Continuous tracking of a computed path, automatic recomputation upon topology changes, and state change notifications without committing data-plane resources.</td>
-            </tr>
-          </tbody>
-        </table>
+              <tr>
+                <th class="text-left" rowspan="1" colspan="1">Mechanism</th>
+                <th class="text-left" rowspan="1" colspan="1">Datastore State and Lifetime</th>
+                <th class="text-left" rowspan="1" colspan="1">Intended Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Stateless Path Computation RPC</td>
+                <td class="text-left" rowspan="1" colspan="1">None (stateless).</td>
+                <td class="text-left" rowspan="1" colspan="1">On-demand path computation where the server does not retain any state after returning the response.</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Path Computation RPC with Transient State</td>
+                <td class="text-left" rowspan="1" colspan="1">Temporary state in the operational datastore until the expiration timer runs out, a path is set up, or the state is explicitly deleted (see <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>).</td>
+                <td class="text-left" rowspan="1" colspan="1">On-demand computation when the client may subsequently request the setup of the exact computed path.</td>
+              </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">Compute-Only TE Tunnel (<span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>)</td>
+                <td class="text-left" rowspan="1" colspan="1">Persistent configuration and operational state until explicitly removed.</td>
+                <td class="text-left" rowspan="1" colspan="1">Continuous tracking of a computed path, automatic recomputation upon topology changes, and state change notifications without committing data-plane resources.</td>
+              </tr>
+            </tbody>
+          </table>
+</div>
+</section>
 </div>
 </section>
 </div>
