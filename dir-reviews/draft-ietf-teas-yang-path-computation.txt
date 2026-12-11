@@ -1999,7 +1999,7 @@ Table of Contents
                   <mailto:italo.busi@huawei.com>
 
         Editor:   Sergio Belotti
-                  <mailto:sergio.belotti@nokia.com>
+                  <mailto:s.belotti.ietf@gmail.com>
 
         Editor:   Victor Lopez
                   <mailto:victor.lopez@nokia.com>
@@ -2023,7 +2023,7 @@ Table of Contents
                   <mailto:michael.scharf@gmail.com>
 
         Editor:   Daniele Ceccarelli
-                  <mailto:daniele.ceccarelli@ericsson.com>
+                  <mailto:daniele.ietf@gmail.com>
 
        ";
      description
@@ -4498,7 +4498,9 @@ Contributors
 
 
    Young Lee
-   Samsung Electronics
+   CRU
+   Seoul
+   South Korea
    Email: younglee.tx@gmail.com
 
 
@@ -4526,7 +4528,7 @@ Authors' Addresses
 
    Sergio Belotti (editor)
    Nokia
-   Email: sergio.belotti@nokia.com
+   Email: s.belotti.ietf@gmail.com
 
 
    Oscar Gonzalez de Dios
