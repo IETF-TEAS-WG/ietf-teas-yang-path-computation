@@ -2623,11 +2623,11 @@ The Multi-Domain Controller can therefore request path computation
    even better metrics. Depending on the abstraction level applied by
    the server, the client may also not know the actual computed path.<a href="#section-3.3-7" class="pilcrow">¶</a></p>
 <p id="section-3.3-8">The most important requirement is that the required global objectives
-   (e.g., multi-domain path metrics and constraints) are met. For this
-   reason a path verification phase is always necessary to verify that
-   the actual path that has been set up meets the global objectives (for
-   example in a multi-domain network, the resulting end-to-end path
-   meets the required end-to-end metrics and constraints).<a href="#section-3.3-8" class="pilcrow">¶</a></p>
+(e.g., multi-domain path metrics and constraints) are met. For this
+reason a path verification phase is always necessary to verify that
+the actual path that has been set up meets the global objectives (for
+example in a multi-domain network, the resulting end-to-end path
+meets the required end-to-end metrics and constraints).<a href="#section-3.3-8" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-3.3-9.1">
             <p id="section-3.3-9.1.1">Note: This document does not define any path verification mechanism.
@@ -2636,11 +2636,11 @@ the scope of this document.<a href="#section-3.3-9.1.1" class="pilcrow">¶</a></
 </li>
         </ul>
 <p id="section-3.3-10">In most of the cases, even if the path being set up is not exactly
-   the same as the path returned by path computation, its metrics and
-   constraints are "good enough" and the path verification passes
-   successfully. In the few corner cases where the path verification
-   fails, it is possible to repeat the whole process (path computation,
-   path set-up and path verification).<a href="#section-3.3-10" class="pilcrow">¶</a></p>
+the same as the path returned by path computation, its metrics and
+constraints are "good enough" and the path verification passes
+successfully. In the few corner cases where the path verification
+fails, it is possible to repeat the whole process (path computation,
+path set-up and path verification).<a href="#section-3.3-10" class="pilcrow">¶</a></p>
 <p id="section-3.3-11">In case it is required to set up at T2 exactly the same path computed
    at T1, the RPC solution should not be used and, instead, a "compute-
    only" TE tunnel path should be set up, allowing also notifications in
