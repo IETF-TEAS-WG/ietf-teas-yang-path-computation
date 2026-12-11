@@ -158,7 +158,7 @@ module ietf-te-path-computation {
       description
         "LSP restoration scheme.";
     }
-  } // grouping protection-restoration-properties
+  }
 
   grouping requested-info {
     description
@@ -196,7 +196,7 @@ module ietf-te-path-computation {
          If false, returning path affinities in the response is
          OPTIONAL.";
     }
-  } // grouping requested-info
+  }
 
   grouping requested-state {
     description
@@ -239,7 +239,7 @@ module ietf-te-path-computation {
            when the timer expires.";
       }
     }
-  } // grouping requested-state
+  }
 
   grouping reported-state {
     description
@@ -284,7 +284,7 @@ module ietf-te-path-computation {
              this attribute is omitted.
             ";
         }
-      } // case primary
+      }
       case primary-reverse {
         leaf primary-reverse-path-ref {
           type leafref {
@@ -307,7 +307,7 @@ module ietf-te-path-computation {
              this attribute is omitted.
             ";
         }
-      } // case primary-reverse
+      }
       case secondary {
         leaf secondary-path-ref {
           type leafref {
@@ -330,7 +330,7 @@ module ietf-te-path-computation {
              this attribute is omitted.
             ";
         }
-      } // case secondary
+      }
       case secondary-reverse {
         leaf secondary-reverse-path-ref {
           type leafref {
@@ -353,9 +353,9 @@ module ietf-te-path-computation {
              this attribute is omitted.
             ";
         }
-      } // case secondary
-    } // choice path
-  } // grouping reported-state
+      }
+    }
+  }
 
   grouping synchronization-constraints {
     description
@@ -397,7 +397,7 @@ module ietf-te-path-computation {
         uses te-types:explicit-route-hop;
       }
     }
-  } // grouping synchronization-constraints
+  }
 
   grouping synchronization-optimization {
     description
@@ -448,7 +448,7 @@ module ietf-te-path-computation {
         }
       }
     }
-  } // grouping synchronization-optimization
+  }
 
   grouping synchronization-info {
     description
@@ -482,7 +482,7 @@ module ietf-te-path-computation {
       uses synchronization-constraints;
       uses synchronization-optimization;
     }
-  } // grouping synchronization-info
+  }
 
   /*
    * Augment TE RPCs
@@ -549,7 +549,7 @@ module ietf-te-path-computation {
                   description
                     "The referenced te-tunnel instance";
                 }
-              } // case tunnel-ref
+              }
               case tunnel-attributes-ref {
                 leaf tunnel-attributes-ref {
                   type leafref {
@@ -562,8 +562,8 @@ module ietf-te-path-computation {
                   description
                     "The referenced te-tunnel instance";
                 }
-              } // case tunnel-attributes-ref 
-            } // choice tunnel-exist
+              } 
+            }
             leaf path-name {
               type string;
               description
@@ -583,8 +583,8 @@ module ietf-te-path-computation {
                     "TE primary path";
                   uses te:path-forward-properties;
                   uses te:k-requested-paths;
-                } // container primary-path
-              } // case primary-path
+                }
+              }
               case secondary-path {
                 container secondary-path {
                   description
@@ -636,7 +636,7 @@ module ietf-te-path-computation {
                           description
                             "The referenced primary path";
                         }
-                      } // case path-ref
+                      }
                       case path-request-ref {
                         leaf path-request-ref {
                           type leafref {
@@ -649,11 +649,11 @@ module ietf-te-path-computation {
                           description
                             "The referenced primary path request";
                         }
-                      } // case path-request-ref 
-                    } // choice primary-path-exist
-                  } // list primary-path-ref
-                } // container secondary-path
-              } // case secondary-path
+                      } 
+                    }
+                  }
+                }
+              }
               case primary-reverse-path {
                 container primary-reverse-path {
                   description
@@ -682,7 +682,7 @@ module ietf-te-path-computation {
                         description
                           "The referenced primary path";
                       }
-                    } // case path-ref
+                    }
                     case path-request-ref {
                       leaf path-request-ref {
                         type leafref {
@@ -695,10 +695,10 @@ module ietf-te-path-computation {
                         description
                           "The referenced primary path request";
                       }
-                    } // case path-request-ref 
-                  } // choice primary-path-exist
-                } // container primary-reverse-path
-              } // case primary-reverse-path
+                    } 
+                  }
+                }
+              }
               case secondary-reverse-path {
                 container secondary-reverse-path {
                   description
@@ -741,7 +741,7 @@ module ietf-te-path-computation {
                           description
                             "The referenced primary path";
                         }
-                      } // case path-ref
+                      }
                       case path-request-ref {
                         leaf path-request-ref {
                           type leafref {
@@ -755,14 +755,14 @@ module ietf-te-path-computation {
                             "The referenced primary reverse path
                              request";
                         }
-                      } // case path-request-ref 
-                    } // choice primary-reverse-path-exist
-                  } // list primary-reverse-path-ref
-                } // container secondary-reverse-path
-              } // case secondary-reverse-path
-            } // choice tunnel-path-role
+                      } 
+                    }
+                  }
+                }
+              }
+            }
           }
-        } // case reference
+        }
         case value {
           leaf tunnel-name {
             type string;
@@ -807,7 +807,7 @@ module ietf-te-path-computation {
                 description
                   "TE primary path name.";
               }
-            } // container secondary-path
+            }
             container primary-reverse-path {
               presence
                 "Indicates that the requested path is a primary
@@ -820,7 +820,7 @@ module ietf-te-path-computation {
                 description
                   "TE primary path name.";
               }
-            } // container primary-reverse-path
+            }
             container secondary-reverse-path {
               presence
                 "Indicates that the requested path is a secondary
@@ -839,14 +839,14 @@ module ietf-te-path-computation {
                 description
                   "TE primary reverse path name.";
               }
-            } // container primary-reverse-path
-          } // choice path-role
+            }
+          }
           uses te:k-requested-paths;
           uses te-types:encoding-and-switching-type;
           uses te:tunnel-common-attributes;
           uses te-types:te-topology-identifier;
-        } // case value
-      } // choice tunnel-attributes
+        }
+      }
       uses te:path-compute-info;
       uses requested-info;
       uses requested-state;
@@ -893,7 +893,7 @@ module ietf-te-path-computation {
     uses synchronization-info {
       if-feature "svec";
     }
-  } // path-compute rpc input
+  }
 
   augment "/te:tunnels-path-compute/te:output/"
         + "te:path-compute-result" {
@@ -913,7 +913,7 @@ module ietf-te-path-computation {
       uses te:path-computation-response;
       uses reported-state;
     }
-  } // path-compute rpc output
+  }
 
   augment "/te:tunnels-actions/te:input/te:tunnel-info/"
         + "te:filter-type" {
@@ -931,7 +931,7 @@ module ietf-te-path-computation {
            transient states to be deleted";
       }
     }
-  } // path-delete rpc input
+  }
 
   augment "/te:tunnels-actions/te:output" {
     description
@@ -946,6 +946,5 @@ module ietf-te-path-computation {
            transient states that have been successfully deleted";
       }
     }
-  } // path-delete rpc output
-
+  }
 }
