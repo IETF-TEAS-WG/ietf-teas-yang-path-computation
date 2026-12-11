@@ -85,7 +85,7 @@ module ietf-te-path-computation {
 
   revision 2026-12-11 {
     description
-      "Initial revision";
+      "Initial revision.";
     reference
       "RFC XXXX: A YANG Data Model for requesting path computation";
   }
@@ -106,7 +106,7 @@ module ietf-te-path-computation {
   feature compute-priority {
     description
       "This feature indicates that the server supports path
-       computation request's priority";
+       computation request's priority.";
     reference
       "RFC 5440: Path Computation Element (PCE) Communication
                  Protocol (PCEP), Section 7.4.1";
@@ -177,7 +177,7 @@ module ietf-te-path-computation {
           base te-types:path-metric-type;
         }
         description
-          "The metric requested to be returned in the response";
+          "The metric requested to be returned in the response.";
       }
     }
     leaf return-srlgs {
@@ -209,9 +209,9 @@ module ietf-te-path-computation {
         "Configures attributes for the temporary reporting of the
          computed path state (e.g., expiration timer).
 
-        When not present, it indicates a request for a stateless
-        path computation with no reporting of computed path
-        states.";
+         When not present, it indicates a request for a stateless
+         path computation with no reporting of computed path
+         states.";
       leaf timer {
         type uint16;
         units "minutes";
@@ -245,7 +245,7 @@ module ietf-te-path-computation {
     description
       "This grouping defines the information, returned in the path
        computation response, reporting the transient state related
-       to the computed path";
+       to the computed path.";
     leaf tunnel-ref {
       type te:tunnel-ref;
       description
@@ -261,7 +261,7 @@ module ietf-te-path-computation {
       description
         "The transient state of the computed path can be reported
          as a primary, primary-reverse, secondary or
-         a secondary-reverse path of a te-tunnel";
+         a secondary-reverse path of a te-tunnel.";
       case primary {
         leaf primary-path-ref {
           type leafref {
@@ -363,11 +363,11 @@ module ietf-te-path-computation {
        computation requests.";
     container svec-constraints {
       description
-        "global svec constraints";
+        "The global SVEC constraints.";
       list path-metric-bound {
         key "metric-type";
         description
-          "list of bound metrics";
+          "The list of metric bounds applied to synchronized paths.";
         leaf metric-type {
           type identityref {
             base te-types:svec-metric-type;
@@ -382,18 +382,19 @@ module ietf-te-path-computation {
         leaf upper-bound {
           type uint64;
           description
-            "Upper bound on SVEC metric";
+            "Upper bound on SVEC metric.";
         }
       }
     }
     uses te-types:generic-path-srlgs;
     container exclude-objects {
       description
-        "Resources to be excluded";
+        "The resources to be excluded from synchronized path
+         computation.";
       list exclude-object {
         description
           "List of Explicit Route Objects to always exclude
-           from synchronized path computation";
+           from synchronized path computation.";
         uses te-types:explicit-route-hop;
       }
     }
@@ -415,19 +416,19 @@ module ietf-te-path-computation {
           list optimization-metric {
             key "metric-type";
             description
-              "svec path metric type";
+              "svec path metric type.";
             leaf metric-type {
               type identityref {
                 base te-types:svec-metric-type;
               }
               description
                 "TE path metric type usable for computing a set of
-                 synchronized requests";
+                 synchronized requests.";
             }
             leaf weight {
               type uint8;
               description
-                "Metric normalization weight";
+                "Metric normalization weight.";
             }
           }
         }
@@ -436,13 +437,13 @@ module ietf-te-path-computation {
           container objective-function {
             description
               "The objective function container that includes
-               attributes to impose when computing a TE path";
+               attributes to impose when computing a TE path.";
             leaf objective-function-type {
               type identityref {
                 base te-types:svec-objective-function-type;
               }
               description
-                "Objective function entry";
+                "Objective function entry.";
             }
           }
         }
@@ -458,7 +459,7 @@ module ietf-te-path-computation {
         "List of Synchronization VECtors.";
       container svec {
         description
-          "Synchronization VECtor";
+          "The Synchronization VECtor parameters.";
         leaf relaxable {
           type boolean;
           default "true";
@@ -490,11 +491,11 @@ module ietf-te-path-computation {
 
   augment "/te:tunnels-path-compute/te:input/te:path-compute-info" {
     description
-      "Augments Path Computation RPC input";
+      "Augments Path Computation RPC input.";
     list path-request {
       key "request-id";
       description
-        "The list of the requested paths to be computed";
+        "The list of the requested paths to be computed.";
       leaf request-id {
         type uint32;
         mandatory true;
@@ -529,7 +530,7 @@ module ietf-te-path-computation {
           "Whether the tunnel attributes are specified by value
            within this path computation request or by reference.
            The reference could be either to an existing te-tunnel
-           or to an entry in the tunnel-attributes list";
+           or to an entry in the tunnel-attributes list.";
         case reference {
           container tunnel-reference {
             description
@@ -541,13 +542,13 @@ module ietf-te-path-computation {
               description
                 "Whether the tunnel reference is to an existing
                  te-tunnel or to an entry in the tunnel-attributes
-                 list";
+                 list.";
               case tunnel-ref {
                 leaf tunnel-ref {
                   type te:tunnel-ref;
                   mandatory true;
                   description
-                    "The referenced te-tunnel instance";
+                    "The referenced te-tunnel instance.";
                 }
               }
               case tunnel-attributes-ref {
@@ -560,9 +561,9 @@ module ietf-te-path-computation {
                   }
                   mandatory true;
                   description
-                    "The referenced te-tunnel instance";
+                    "The referenced te-tunnel instance.";
                 }
-              } 
+              }
             }
             leaf path-name {
               type string;
@@ -580,7 +581,7 @@ module ietf-te-path-computation {
                   presence "Indicates that the requested path
                             is a primary path";
                   description
-                    "TE primary path";
+                    "TE primary path.";
                   uses te:path-forward-properties;
                   uses te:k-requested-paths;
                 }
@@ -588,7 +589,7 @@ module ietf-te-path-computation {
               case secondary-path {
                 container secondary-path {
                   description
-                    "TE secondary path";
+                    "TE secondary path.";
                   leaf secondary-reverse-path {
                     type leafref {
                       path "/te:tunnels-path-compute/"
@@ -613,12 +614,12 @@ module ietf-te-path-computation {
                     min-elements 1;
                     description
                       "The list of primary paths that reference
-                       this path as a candidate secondary path";
+                       this path as a candidate secondary path.";
                     choice primary-path-exist {
                       mandatory true;
                       description
                         "Whether the path reference is to an existing
-                         te-tunnel path or to another path request";
+                         te-tunnel path or to another path request.";
                       case path-ref {
                         leaf primary-path-ref {
                           type leafref {
@@ -634,7 +635,7 @@ module ietf-te-path-computation {
                           }
                           mandatory true;
                           description
-                            "The referenced primary path";
+                            "The referenced primary path.";
                         }
                       }
                       case path-request-ref {
@@ -647,9 +648,9 @@ module ietf-te-path-computation {
                           }
                           mandatory true;
                           description
-                            "The referenced primary path request";
+                            "The referenced primary path request.";
                         }
-                      } 
+                      }
                     }
                   }
                 }
@@ -657,7 +658,7 @@ module ietf-te-path-computation {
               case primary-reverse-path {
                 container primary-reverse-path {
                   description
-                    "TE primary reverse path";
+                    "TE primary reverse path.";
                   choice primary-path-exist {
                     mandatory true;
                     description
@@ -680,7 +681,7 @@ module ietf-te-path-computation {
                         }
                         mandatory true;
                         description
-                          "The referenced primary path";
+                          "The referenced primary path.";
                       }
                     }
                     case path-request-ref {
@@ -693,16 +694,16 @@ module ietf-te-path-computation {
                         }
                         mandatory true;
                         description
-                          "The referenced primary path request";
+                          "The referenced primary path request.";
                       }
-                    } 
+                    }
                   }
                 }
               }
               case secondary-reverse-path {
                 container secondary-reverse-path {
                   description
-                    "TE secondary reverse path";
+                    "TE secondary reverse path.";
                   leaf preference {
                     type uint8 {
                       range "1..255";
@@ -718,12 +719,12 @@ module ietf-te-path-computation {
                     description
                       "The list of primary reverse paths that
                        reference this path as a candidate
-                       secondary reverse path";
+                       secondary reverse path.";
                     choice primary-reverse-path-exist {
                       mandatory true;
                       description
                         "Whether the path reference is to an existing
-                         te-tunnel path or to another path request";
+                         te-tunnel path or to another path request.";
                       case path-ref {
                         leaf primary-path-ref {
                           type leafref {
@@ -739,7 +740,7 @@ module ietf-te-path-computation {
                           }
                           mandatory true;
                           description
-                            "The referenced primary path";
+                            "The referenced primary path.";
                         }
                       }
                       case path-request-ref {
@@ -753,9 +754,9 @@ module ietf-te-path-computation {
                           mandatory true;
                           description
                             "The referenced primary reverse path
-                             request";
+                             request.";
                         }
-                      } 
+                      }
                     }
                   }
                 }
@@ -855,7 +856,7 @@ module ietf-te-path-computation {
       key "tunnel-name";
       description
         "The list of the set of tunnel attributes common to multiple
-         request paths";
+         request paths.";
       leaf tunnel-name {
         type string;
         description
@@ -898,12 +899,13 @@ module ietf-te-path-computation {
   augment "/te:tunnels-path-compute/te:output/"
         + "te:path-compute-result" {
     description
-      "Augments Path Computation RPC output";
+      "Augments Path Computation RPC output.";
     list response {
       key "response-id";
       config false;
       description
-        "response";
+        "The list of responses corresponding to each path
+         computation request.";
       leaf response-id {
         type uint32;
         description
@@ -918,32 +920,33 @@ module ietf-te-path-computation {
   augment "/te:tunnels-actions/te:input/te:tunnel-info/"
         + "te:filter-type" {
     description
-      "Augment Tunnels Action RPC input filter types";
+      "Augment Tunnels Action RPC input filter types.";
     case path-compute-transactions {
       when "derived-from-or-self(../te:action-info/te:action, "
          + "'tunnel-action-path-compute-delete')";
       description
-        "Path Delete RPC input";
+        "Apply the path delete action to the transient states of
+         computed paths selected based on transaction-id values.";
       leaf-list path-compute-transaction-id {
         type string;
         description
           "The list of the transaction-id values of the
-           transient states to be deleted";
+           transient states to be deleted.";
       }
     }
   }
 
   augment "/te:tunnels-actions/te:output" {
     description
-      "Augment Tunnels Action RPC output with path delete result";
+      "Augment Tunnels Action RPC output with path delete result.";
     container path-computed-delete-result {
       description
-        "Path Delete RPC output";
+        "The results of the path delete action.";
       leaf-list path-compute-transaction-id {
         type string;
         description
           "The list of the transaction-id values of the
-           transient states that have been successfully deleted";
+           transient states that have been successfully deleted.";
       }
     }
   }
