@@ -1359,7 +1359,7 @@ controller.
    operational datastore when no path is set up and no explicit Path
    Delete RPC request is received.
 
-## Summary of YANG-Based Path Computation Mechanisms
+### Summary of YANG-Based Path Computation Mechanisms
 
 In summary, {{!RFC10057}} and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:
 
