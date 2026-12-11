@@ -776,7 +776,7 @@ module ietf-te-path-computation {
               "TE path name.";
           }
           choice path-role {
-            when 'not (./source) and not (./destination)' {
+            when "not (./source) and not (./destination)" {
               description
                 "When the tunnel attributes are specified by value
                  within this path computation, it is assumed that the
@@ -786,6 +786,9 @@ module ietf-te-path-computation {
                  (i.e., the source and destination containers are
                  not present), it could be of any type. Otherwise it
                  could only be a primary path.";
+              reference
+                "RFC XXXX: A YANG Data Model for requesting path
+                           computation, Section 5.3.1";
             }
             default "primary-path";
             description
@@ -921,9 +924,12 @@ module ietf-te-path-computation {
         + "te:filter-type" {
     description
       "Augment Tunnels Action RPC input filter types.";
+    reference
+      "RFC XXXX: A YANG Data Model for requesting path computation,
+                 Section 3.3.1";
     case path-compute-transactions {
       when "derived-from-or-self(../te:action-info/te:action, "
-         + "'tunnel-action-path-compute-delete')";
+         + "'te-pc:tunnel-action-path-compute-delete')";
       description
         "Apply the path delete action to the transient states of
          computed paths selected based on transaction-id values.";
