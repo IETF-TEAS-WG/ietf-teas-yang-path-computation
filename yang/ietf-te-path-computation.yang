@@ -83,7 +83,7 @@ module ietf-te-path-computation {
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.";
 
-  revision 2026-05-11 {
+  revision 2026-12-11 {
     description
       "Initial revision";
     reference
@@ -527,7 +527,7 @@ module ietf-te-path-computation {
           container tunnel-reference {
             description
               "Attributes for a requested path that belongs to
-               either an exiting te-tunnel or to an entry in the
+               either an existing te-tunnel or to an entry in the
                tunnel-attributes list.";
             choice tunnel-exist {
               mandatory true;

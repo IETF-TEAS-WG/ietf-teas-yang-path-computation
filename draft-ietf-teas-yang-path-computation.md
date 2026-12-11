@@ -182,9 +182,9 @@ summarizes all of the substitutions that are needed.
 Please apply the following replacements:
 
 - XXXX --> the assigned RFC number for this I-D
-- YYYY --> the assigned RFC number fpr {{!I-D.ietf-teas-yang-te}}
+- YYYY --> the assigned RFC number for {{!I-D.ietf-teas-yang-te}}
 - ZZZZ --> the assigned RFC number for {{!I-D.ietf-teas-rfc8776-update}}
-- 2026-05-11 --> the actual date of the publication of this document
+- 2026-12-11 --> the actual date of the publication of this document
 
 ## Terminology
 
@@ -248,7 +248,7 @@ This document uses artwork folding {{?RFC8792}} for better formatting.
    restricted to these use cases but can be used in any other use case
    when deemed useful.
 
-   The presented uses cases have been grouped, depending on the
+   The presented use cases have been grouped, depending on the
    different underlying topologies: Packet/Optical Integration ({{poi-uc}});
    multi-domain Traffic Engineered (TE) Networks ({{md-uc}}); and Data Center
    Interconnections ({{dci-uc}}). Use cases in {{brpc-uc}} and {{hpce-uc}}
@@ -454,7 +454,7 @@ artwork-name="poi-topology-abstraction.txt"}
 ## Multi-domain TE networks {#md-uc}
 
    In this use case there are two TE domains which are interconnected
-   together by multiple inter-domains links.
+   together by multiple inter-domain links.
 
    A possible example could be a multi-domain optical network.
 
@@ -1229,7 +1229,7 @@ A-C-F (which is 80, in the worst case).
    the same as the path returned by path computation, its metrics and
    constraints are "good enough" and the path verification passes
    successfully. In the few corner cases where the path verification
-   fails, it is possible repeat the whole process (path computation,
+   fails, it is possible to repeat the whole process (path computation,
    path set-up and path verification).
 
    In case it is required to set up at T2 exactly the same path computed
@@ -1339,7 +1339,7 @@ controller.
 
    This possibility is useful when multiple paths are computed but, at
    most, only one is set up (e.g., in multi-domain path computation
-   scenario scenarios). After the selected path has been set up (e.g, in
+   scenarios). After the selected path has been set up (e.g, in
    one domain during multi-domain path set-up), all the other
    alternative computed paths can be automatically deleted by the
    underlying controller (since no longer needed). The client can also
@@ -1364,7 +1364,7 @@ controller.
    computation, would reduce the protocol overhead and it would consume
    less resources (e.g., threads in the client and server).
 
-   In the context of a typical multi-domain TE network, there could
+   In the context of a typical multi-domain TE network, there could be
    multiple choices for the ingress/egress points of a domain and the
    Multi-Domain Controller needs to request path computation between all
    the ingress/egress pairs to select the best pair. For example, in the
@@ -1493,7 +1493,7 @@ link metric type, as defined in {{!RFC5541}}.
    secondary paths of a protected tunnel), the set of attributes that
    are intended to be configured on per-tunnel basis rather than on per-
    path basis are common to all these path requests. These attributes
-   includes both attributes which can be configured only a per-tunnel
+   include both attributes which can be configured only a per-tunnel
    basis (e.g., tunnel-name, source/destination TTP, encoding and
    switching-type) as well attributes which can be configured both on a
    per-tunnel and on a per-path basis (e.g., the te-bandwidth or the
@@ -1670,7 +1670,7 @@ path request:
 
 ## Multi-Layer Path Computation
 
-   The models supports requesting multi-layer path computation following
+   The model supports requesting multi-layer path computation following
    the same approach based on dependency tunnels, as defined in {{!I-D.ietf-teas-yang-te}}.
 
    The tunnel-attributes of a given client-layer path request can
@@ -1705,7 +1705,7 @@ path request:
 {::include ./yang/ietf-te-path-computation.yang}
 ~~~~
 {: #fig-pc-yang title="TE path computation YANG module"
-sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-05-11.yang"}
+sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-12-11.yang"}
 
 # IANA Considerations
 
