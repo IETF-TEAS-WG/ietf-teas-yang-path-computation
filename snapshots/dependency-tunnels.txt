@@ -1,9 +1,9 @@
     |     +-- dependency-tunnels
     |     |  +-- dependency-tunnel* [name]
-    |     |  |  +-- name              -> /te:te/tunnels/tunnel/name
+    |     |  |  +-- name              tunnel-ref
     |     |  |  +-- encoding?         identityref
     |     |  |  +-- switching-type?   identityref
-    |     |  +-- dependency-tunnel-attributes* [name]
+    |     |  +-- dependency-tunnel-attributes-set* [name]
     |     |     +-- name              leafref
     |     |     +-- encoding?         identityref
     |     |     +-- switching-type?   identityref

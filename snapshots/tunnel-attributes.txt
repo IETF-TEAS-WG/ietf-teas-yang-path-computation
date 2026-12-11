@@ -10,6 +10,7 @@
     |  |  |     +-- (path-role)
     |  |  |        ...
     |  |  +--:(value)
+    |  |  +--:(value)
     |  |     +-- tunnel-name?                    string
     |  |     +-- path-name?                      string
     |  |     +-- (path-role)?
