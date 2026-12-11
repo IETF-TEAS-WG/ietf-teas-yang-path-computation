@@ -116,6 +116,7 @@ Table of Contents
        3.2.3.  Complementary use of the TE topology
      3.3.  Path Computation RPC
        3.3.1.  Temporary reporting of the computed path state
+     3.4.  Summary of YANG-Based Path Computation Mechanisms
    4.  Path computation and optimization for multiple paths
    5.  YANG data model for requesting Path Computation
      5.1.  Synchronization of multiple path computation requests
@@ -1265,6 +1266,10 @@ Table of Contents
    example in a multi-domain network, the resulting end-to-end path
    meets the required end-to-end metrics and constraints).
 
+      Note: This document does not define any path verification
+      mechanism.  Path verification is performed by the client using
+      mechanisms outside the scope of this document.
+
    In most of the cases, even if the path being set up is not exactly
    the same as the path returned by path computation, its metrics and
    constraints are "good enough" and the path verification passes
@@ -1392,6 +1397,43 @@ Table of Contents
       which is always needed to avoid stranded computed paths being
       stored in the operational datastore when no path is set up and no
       explicit Path Delete RPC request is received.
+
+3.4.  Summary of YANG-Based Path Computation Mechanisms
+
+   In summary, [RFC10057] and this document provide three complementary
+   YANG-based mechanisms for requesting TE path computation, depending
+   on whether and how long path state needs to be retained on the
+   server:
+
+   +==============+=========================+=========================+
+   | Mechanism    | Datastore State and     | Intended Use Case       |
+   |              | Lifetime                |                         |
+   +==============+=========================+=========================+
+   | Stateless    | None (stateless).       | On-demand path          |
+   | Path         |                         | computation where the   |
+   | Computation  |                         | server does not retain  |
+   | RPC          |                         | any state after         |
+   |              |                         | returning the response. |
+   +--------------+-------------------------+-------------------------+
+   | Path         | Temporary state in the  | On-demand computation   |
+   | Computation  | operational datastore   | when the client may     |
+   | RPC with     | until the expiration    | subsequently request    |
+   | Transient    | timer runs out, a path  | the setup of the exact  |
+   | State        | is set up, or the state | computed path.          |
+   |              | is explicitly deleted   |                         |
+   |              | (see Section 3.3.1).    |                         |
+   +--------------+-------------------------+-------------------------+
+   | Compute-Only | Persistent              | Continuous tracking of  |
+   | TE Tunnel    | configuration and       | a computed path,        |
+   | ([RFC10057]) | operational state until | automatic recomputation |
+   |              | explicitly removed.     | upon topology changes,  |
+   |              |                         | and state change        |
+   |              |                         | notifications without   |
+   |              |                         | committing data-plane   |
+   |              |                         | resources.              |
+   +--------------+-------------------------+-------------------------+
+
+     Table 2: Comparison of YANG-Based TE Path Computation Mechanisms
 
 4.  Path computation and optimization for multiple paths
 
@@ -3077,6 +3119,12 @@ Table of Contents
               Engineering (TE) Topologies", RFC 8795,
               DOI 10.17487/RFC8795, August 2020,
               <https://www.rfc-editor.org/rfc/rfc8795>.
+
+   [RFC10057] Saad, T., Gandhi, R., Liu, X., Beeram, V. P., and I.
+              Bryskin, "A YANG Data Model for Traffic Engineering
+              Tunnels, Label Switched Paths, and Interfaces", RFC 10057,
+              DOI 10.17487/RFC10057, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10057>.
 
 9.2.  Informative References
 

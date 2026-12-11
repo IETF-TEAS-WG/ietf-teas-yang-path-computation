@@ -1249,6 +1249,9 @@ svg {
 </li>
                 </ul>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-summary-of-yang-based-path-" class="internal xref">Summary of YANG-Based Path Computation Mechanisms</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
@@ -2076,13 +2079,13 @@ For more details, see <a href="#topo-pc-complement" class="auto internal xref">S
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-motivations" class="section-name selfRef">Motivations</a>
       </h2>
 <p id="section-3-1">This section provides the motivation for the YANG data model defined
-   in this document.<a href="#section-3-1" class="pilcrow">¶</a></p>
+in this document.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2"><a href="#yang-motivation" class="auto internal xref">Section 3.1</a> describes the motivation for a YANG data model to request
-   path computation.<a href="#section-3-2" class="pilcrow">¶</a></p>
+path computation.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3"><a href="#topo-interaction" class="auto internal xref">Section 3.2</a> describes the motivation for a YANG data model which
-   complements the TE topology YANG data model defined in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>.<a href="#section-3-3" class="pilcrow">¶</a></p>
+complements the TE topology YANG data model defined in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>.<a href="#section-3-3" class="pilcrow">¶</a></p>
 <p id="section-3-4"><a href="#rpc-motivation" class="auto internal xref">Section 3.3</a> describes the motivation for a YANG RPC which complements
-   the TE tunnel YANG data model defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-3-4" class="pilcrow">¶</a></p>
+the TE tunnel YANG data model defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-3-4" class="pilcrow">¶</a></p>
 <div id="yang-motivation">
 <section id="section-3.1">
         <h3 id="name-motivation-for-a-yang-model">
@@ -2625,42 +2628,49 @@ The Multi-Domain Controller can therefore request path computation
    the actual path that has been set up meets the global objectives (for
    example in a multi-domain network, the resulting end-to-end path
    meets the required end-to-end metrics and constraints).<a href="#section-3.3-8" class="pilcrow">¶</a></p>
-<p id="section-3.3-9">In most of the cases, even if the path being set up is not exactly
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3.3-9.1">
+            <p id="section-3.3-9.1.1">Note: This document does not define any path verification mechanism.
+Path verification is performed by the client using mechanisms outside
+the scope of this document.<a href="#section-3.3-9.1.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-3.3-10">In most of the cases, even if the path being set up is not exactly
    the same as the path returned by path computation, its metrics and
    constraints are "good enough" and the path verification passes
    successfully. In the few corner cases where the path verification
    fails, it is possible to repeat the whole process (path computation,
-   path set-up and path verification).<a href="#section-3.3-9" class="pilcrow">¶</a></p>
-<p id="section-3.3-10">In case it is required to set up at T2 exactly the same path computed
+   path set-up and path verification).<a href="#section-3.3-10" class="pilcrow">¶</a></p>
+<p id="section-3.3-11">In case it is required to set up at T2 exactly the same path computed
    at T1, the RPC solution should not be used and, instead, a "compute-
    only" TE tunnel path should be set up, allowing also notifications in
-   case the computed path has been changed.<a href="#section-3.3-10" class="pilcrow">¶</a></p>
-<p id="section-3.3-11">In this case, at time T1, the client (MDSC) creates a TE tunnel in a
+   case the computed path has been changed.<a href="#section-3.3-11" class="pilcrow">¶</a></p>
+<p id="section-3.3-12">In this case, at time T1, the client (MDSC) creates a TE tunnel in a
    compute-only mode in the running datastore and later, at time T2,
    changes the configuration of that TE tunnel (not to be any more in a
    compute-only mode) to trigger the set-up of the LSP over the path
    which have been computed at time T1 and reported in the operational
-   datastore.<a href="#section-3.3-11" class="pilcrow">¶</a></p>
-<p id="section-3.3-12">It is worth noting that also using the "compute-only" TE tunnel path,
+   datastore.<a href="#section-3.3-12" class="pilcrow">¶</a></p>
+<p id="section-3.3-13">It is worth noting that also using the "compute-only" TE tunnel path,
    although increasing the likelihood that the computed path is
    available at path set-up, does not guarantee that because
    notifications may not be reliable or delivered on time. Path
-   verification is needed also in this case.<a href="#section-3.3-12" class="pilcrow">¶</a></p>
-<p id="section-3.3-13">The solution based on "compute-only" TE tunnel path has also the
-   following drawbacks:<a href="#section-3.3-13" class="pilcrow">¶</a></p>
+   verification is needed also in this case.<a href="#section-3.3-13" class="pilcrow">¶</a></p>
+<p id="section-3.3-14">The solution based on "compute-only" TE tunnel path has also the
+   following drawbacks:<a href="#section-3.3-14" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-3.3-14.1">
-            <p id="section-3.3-14.1.1">Several messages required for any path computation<a href="#section-3.3-14.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-3.3-15.1">
+            <p id="section-3.3-15.1.1">Several messages required for any path computation<a href="#section-3.3-15.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-3.3-14.2">
-            <p id="section-3.3-14.2.1">Requires persistent storage in the underlying controller<a href="#section-3.3-14.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-3.3-15.2">
+            <p id="section-3.3-15.2.1">Requires persistent storage in the underlying controller<a href="#section-3.3-15.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-3.3-14.3">
-            <p id="section-3.3-14.3.1">Need for garbage collection for stranded paths<a href="#section-3.3-14.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-3.3-15.3">
+            <p id="section-3.3-15.3.1">Need for garbage collection for stranded paths<a href="#section-3.3-15.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-3.3-14.4">
-            <p id="section-3.3-14.4.1">Process burden to detect changes on the computed paths in order to
-provide notifications update<a href="#section-3.3-14.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-3.3-15.4">
+            <p id="section-3.3-15.4.1">Process burden to detect changes on the computed paths in order to
+provide notifications update<a href="#section-3.3-15.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <div id="temp-state">
@@ -2756,6 +2766,46 @@ This approach is complementary and not alternative to the timer which
 </li>
           </ul>
 </section>
+</div>
+</section>
+</div>
+<div id="summary-of-yang-based-path-computation-mechanisms">
+<section id="section-3.4">
+        <h3 id="name-summary-of-yang-based-path-">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-summary-of-yang-based-path-" class="section-name selfRef">Summary of YANG-Based Path Computation Mechanisms</a>
+        </h3>
+<p id="section-3.4-1">In summary, <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<span id="name-comparison-of-yang-based-te"></span><div id="yang-path-comp-comparison">
+<table class="center" id="table-2">
+          <caption>
+<a href="#table-2" class="selfRef">Table 2</a>:
+<a href="#name-comparison-of-yang-based-te" class="selfRef">Comparison of YANG-Based TE Path Computation Mechanisms</a>
+          </caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Mechanism</th>
+              <th class="text-left" rowspan="1" colspan="1">Datastore State and Lifetime</th>
+              <th class="text-left" rowspan="1" colspan="1">Intended Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Stateless Path Computation RPC</td>
+              <td class="text-left" rowspan="1" colspan="1">None (stateless).</td>
+              <td class="text-left" rowspan="1" colspan="1">On-demand path computation where the server does not retain any state after returning the response.</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Path Computation RPC with Transient State</td>
+              <td class="text-left" rowspan="1" colspan="1">Temporary state in the operational datastore until the expiration timer runs out, a path is set up, or the state is explicitly deleted (see <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>).</td>
+              <td class="text-left" rowspan="1" colspan="1">On-demand computation when the client may subsequently request the setup of the exact computed path.</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">Compute-Only TE Tunnel (<span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>)</td>
+              <td class="text-left" rowspan="1" colspan="1">Persistent configuration and operational state until explicitly removed.</td>
+              <td class="text-left" rowspan="1" colspan="1">Continuous tracking of a computed path, automatic recomputation upon topology changes, and state change notifications without committing data-plane resources.</td>
+            </tr>
+          </tbody>
+        </table>
 </div>
 </section>
 </div>
@@ -4491,8 +4541,12 @@ for information as to which nodes may be considered sensitive or vulnerable in n
 <span class="refAuthor">Bierman, A.</span> and <span class="refAuthor">M. Bjorklund</span>, <span class="refTitle">"Network Configuration Access Control Model"</span>, <span class="seriesInfo">STD 91</span>, <span class="seriesInfo">RFC 8341</span>, <span class="seriesInfo">DOI 10.17487/RFC8341</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8341">https://www.rfc-editor.org/rfc/rfc8341</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8795">[RFC8795]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Bryskin, I.</span>, <span class="refAuthor">Beeram, V.</span>, <span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Shah, H.</span>, and <span class="refAuthor">O. Gonzalez de Dios</span>, <span class="refTitle">"YANG Data Model for Traffic Engineering (TE) Topologies"</span>, <span class="seriesInfo">RFC 8795</span>, <span class="seriesInfo">DOI 10.17487/RFC8795</span>, <time datetime="2020-08" class="refDate">August 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8795">https://www.rfc-editor.org/rfc/rfc8795</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10057">[RFC10057]</dt>
+      <dd>
+<span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Gandhi, R.</span>, <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Beeram, V. P.</span>, and <span class="refAuthor">I. Bryskin</span>, <span class="refTitle">"A YANG Data Model for Traffic Engineering Tunnels, Label Switched Paths, and Interfaces"</span>, <span class="seriesInfo">RFC 10057</span>, <span class="seriesInfo">DOI 10.17487/RFC10057</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10057">https://www.rfc-editor.org/rfc/rfc10057</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
