@@ -730,17 +730,17 @@ artwork-name="hierarchical-domain-topology.txt"}
 
 # Motivations
 
-   This section provides the motivation for the YANG data model defined
-   in this document.
+This section provides the motivation for the YANG data model defined
+in this document.
 
-   {{yang-motivation}} describes the motivation for a YANG data model to request
-   path computation.
+{{yang-motivation}} describes the motivation for a YANG data model to request
+path computation.
 
-   {{topo-interaction}} describes the motivation for a YANG data model which
-   complements the TE topology YANG data model defined in {{!RFC8795}}.
+{{topo-interaction}} describes the motivation for a YANG data model which
+complements the TE topology YANG data model defined in {{!RFC8795}}.
 
-   {{rpc-motivation}} describes the motivation for a YANG RPC which complements
-   the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
+{{rpc-motivation}} describes the motivation for a YANG RPC which complements
+the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
 
 ## Motivation for a YANG Model {#yang-motivation}
 
@@ -1218,19 +1218,23 @@ A-C-F (which is 80, in the worst case).
    even better metrics. Depending on the abstraction level applied by
    the server, the client may also not know the actual computed path.
 
-   The most important requirement is that the required global objectives
-   (e.g., multi-domain path metrics and constraints) are met. For this
-   reason a path verification phase is always necessary to verify that
-   the actual path that has been set up meets the global objectives (for
-   example in a multi-domain network, the resulting end-to-end path
-   meets the required end-to-end metrics and constraints).
+The most important requirement is that the required global objectives
+(e.g., multi-domain path metrics and constraints) are met. For this
+reason a path verification phase is always necessary to verify that
+the actual path that has been set up meets the global objectives (for
+example in a multi-domain network, the resulting end-to-end path
+meets the required end-to-end metrics and constraints).
 
-   In most of the cases, even if the path being set up is not exactly
-   the same as the path returned by path computation, its metrics and
-   constraints are "good enough" and the path verification passes
-   successfully. In the few corner cases where the path verification
-   fails, it is possible to repeat the whole process (path computation,
-   path set-up and path verification).
+> Note: This document does not define any path verification mechanism.
+> Path verification is performed by the client using mechanisms outside
+> the scope of this document.
+
+In most of the cases, even if the path being set up is not exactly
+the same as the path returned by path computation, its metrics and
+constraints are "good enough" and the path verification passes
+successfully. In the few corner cases where the path verification
+fails, it is possible to repeat the whole process (path computation,
+path set-up and path verification).
 
    In case it is required to set up at T2 exactly the same path computed
    at T1, the RPC solution should not be used and, instead, a "compute-
@@ -1352,6 +1356,17 @@ controller.
    is always needed to avoid stranded computed paths being stored in the
    operational datastore when no path is set up and no explicit Path
    Delete RPC request is received.
+
+## Summary of YANG-Based Path Computation Mechanisms
+
+In summary, {{!RFC10057}} and this document provide three complementary YANG-based mechanisms for requesting TE path computation, depending on whether and how long path state needs to be retained on the server:
+
+| Mechanism | Datastore State and Lifetime | Intended Use Case |
+| :--- | :--- | :--- |
+| Stateless Path Computation RPC | None (stateless). | On-demand path computation where the server does not retain any state after returning the response. |
+| Path Computation RPC with Transient State | Temporary state in the operational datastore until the expiration timer runs out, a path is set up, or the state is explicitly deleted (see {{temp-state}}). | On-demand computation when the client may subsequently request the setup of the exact computed path. |
+| Compute-Only TE Tunnel ({{!RFC10057}}) | Persistent configuration and operational state until explicitly removed. | Continuous tracking of a computed path, automatic recomputation upon topology changes, and state change notifications without committing data-plane resources. |
+{: #yang-path-comp-comparison title="Comparison of YANG-Based TE Path Computation Mechanisms"}
 
 # Path computation and optimization for multiple paths
 
