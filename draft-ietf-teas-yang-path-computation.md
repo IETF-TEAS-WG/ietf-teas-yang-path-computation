@@ -33,7 +33,7 @@ author:
     name: Sergio Belotti
     role: editor
     org: Nokia
-    email: sergio.belotti@nokia.com
+    email: s.belotti.ietf@gmail.com
   -
     name: Oscar Gonzalez de Dios
     ins: O. Gonzalez de Dios
@@ -78,7 +78,9 @@ contributor:
     org: Retired
   -
     name: Young Lee
-    org: Samsung Electronics
+    org: CRU
+    city: Seoul
+    country: South Korea
     email: younglee.tx@gmail.com
   -
     name: Carlo Perocchio
