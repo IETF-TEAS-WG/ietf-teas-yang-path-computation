@@ -5,14 +5,14 @@
 Traffic Engineering Architecture and Signaling              I. Busi, Ed.
 Internet-Draft                                       Huawei Technologies
 Intended status: Standards Track                         S. Belotti, Ed.
-Expires: 24 October 2026                                           Nokia
+Expires: 14 June 2027                                              Nokia
                                                      O. Gonzalez de Dios
                                                               Telefonica
                                                                A. Sharma
                                                                   Google
                                                                   Y. Shi
                                                             China Unicom
-                                                           22 April 2026
+                                                        11 December 2026
 
 
            A YANG Data Model for requesting path computation
@@ -40,9 +40,6 @@ Abstract
    path computation requests are beneficial, particularly in
    environments where YANG-based management protocols—such as NETCONF or
    RESTCONF—are used for network automation and control.
-
-   [RFC EDITOR NOTE: Please replace RFC YYYY with the RFC number
-   assigned to draft-ietf-teas-yang-te upon publication.]
 
 About This Document
 
@@ -78,7 +75,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 24 October 2026.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -97,9 +94,11 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction
-     1.1.  Terminology
-     1.2.  Tree Diagram
-     1.3.  Prefixes in Data Node Names
+     1.1.  Editorial Note (To be removed by RFC Editor)
+     1.2.  Terminology
+     1.3.  Tree Diagram
+     1.4.  Prefixes in Data Node Names
+     1.5.  Artwork folding
    2.  Use Cases
      2.1.  Packet/Optical Integration
      2.2.  Multi-domain TE networks
@@ -126,20 +125,19 @@ Table of Contents
        5.3.2.  Tunnel attributes specified by reference
      5.4.  Multi-Layer Path Computation
    6.  YANG data model for TE path computation
-     6.1.  Tree diagram
-     6.2.  YANG module
-   7.  Security Considerations
-   8.  IANA Considerations
+   7.  IANA Considerations
+   8.  Security Considerations
    9.  References
      9.1.  Normative References
      9.2.  Informative References
-   Appendix A.  Examples
-     A.1.  Basic Path Computation
-     A.2.  Path Computation with transient state
-     A.3.  Path Computation with Global Path Constraint
-     A.4.  Path Computation with Per-tunnel Path Constraint
-     A.5.  Path Computation result
-     A.6.  Path Computation with Primary and Secondary Paths
+   Appendix A.  The Complete Schema Tree
+   Appendix B.  Examples
+     B.1.  Basic Path Computation
+     B.2.  Path Computation with transient state
+     B.3.  Path Computation with Global Path Constraint
+     B.4.  Path Computation with Per-tunnel Path Constraint
+     B.5.  Path Computation result
+     B.6.  Path Computation with Primary and Secondary Paths
    Acknowledgments
    Contributors
    Authors' Addresses
@@ -171,31 +169,31 @@ Table of Contents
       Interface (MPI).  [RFC8454] describes an information model for the
       Path Computation request.
 
-      Multiple protocol solutions can be used for communication between
-      different controller hierarchical levels.  This document assumes
-      that the controllers are communicating using YANG-based protocols
-      (e.g., NETCONF [RFC6241] or RESTCONF [RFC8040]).
+   Multiple protocol solutions can be used for communication between
+   different controller hierarchical levels.  This document assumes that
+   the controllers are communicating using YANG-based protocols (e.g.,
+   NETCONF [RFC6241] or RESTCONF [RFC8040]).
 
-      Path Computation Elements (PCEs), controllers and orchestrators
-      perform their operations based on Traffic Engineering Databases
-      (TED).  Such TEDs can be described, in a technology agnostic way,
-      with the YANG data model for TE Topologies [RFC8795].
-      Furthermore, the technology specific details of the TED are
-      modelled in the technology specific topology models, e.g., the
-      [I-D.ietf-ccamp-otn-topo-yang] for Optical Transport Network (OTN)
-      Optical Data Unit (ODU) technologies, which augment the common TE
-      topology model in [RFC8795].
+   Path Computation Elements (PCEs), controllers and orchestrators
+   perform their operations based on Traffic Engineering Databases
+   (TED).  Such TEDs can be described, in a technology agnostic way,
+   with the YANG data model for TE Topologies [RFC8795].  Furthermore,
+   the technology specific details of the TED are modelled in the
+   technology specific topology models, e.g., the
+   [I-D.ietf-ccamp-otn-topo-yang] for Optical Transport Network (OTN)
+   Optical Data Unit (ODU) technologies, which augment the common TE
+   topology model in [RFC8795].
 
-      The availability of such topology models allows the provisioning
-      of the TED using YANG-based protocols (e.g., NETCONF or RESTCONF).
-      Furthermore, it enables a PCE/controller performing the necessary
-      abstractions or modifications and offering this customized
-      topology to another PCE/controller or high level orchestrator.
+   The availability of such topology models allows the provisioning of
+   the TED using YANG-based protocols (e.g., NETCONF or RESTCONF).
+   Furthermore, it enables a PCE/controller performing the necessary
+   abstractions or modifications and offering this customized topology
+   to another PCE/controller or high level orchestrator.
 
-      The tunnels that can be provided over the networks described with
-      the topology models can be also set-up, deleted and modified via
-      YANG- based protocols (e.g., NETCONF or RESTCONF) using the TE
-      tunnel YANG data model [I-D.ietf-teas-yang-te].
+   The tunnels that can be provided over the networks described with the
+   topology models can be also set-up, deleted and modified via YANG-
+   based protocols (e.g., NETCONF or RESTCONF) using the TE tunnel YANG
+   data model [I-D.ietf-teas-yang-te].
 
    This document defines a YANG data model [RFC7950] that augments the
    RPC defined in [I-D.ietf-teas-yang-te].  The use of this RPC is
@@ -214,7 +212,27 @@ Table of Contents
    The YANG data model defined in this document conforms to the Network
    Management Datastore Architecture [RFC8342].
 
-1.1.  Terminology
+1.1.  Editorial Note (To be removed by RFC Editor)
+
+      Note to the RFC Editor: This section is to be removed prior to
+      publication.
+
+   This document contains placeholder values that need to be replaced
+   with finalized values at the time of publication.  This note
+   summarizes all of the substitutions that are needed.
+
+   Please apply the following replacements:
+
+   *  XXXX --> the assigned RFC number for this I-D
+
+   *  YYYY --> the assigned RFC number for [I-D.ietf-teas-yang-te]
+
+   *  ZZZZ --> the assigned RFC number for
+      [I-D.ietf-teas-rfc8776-update]
+
+   *  2026-12-11 --> the actual date of the publication of this document
+
+1.2.  Terminology
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
    "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
@@ -222,16 +240,12 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-   TED:
-
-      The traffic engineering database is a collection of all TE
+   TED:  The traffic engineering database is a collection of all TE
       information about all TE nodes and TE links in a given network.
 
-   PCE:
-
-      A Path Computation Element (PCE) is an entity that is capable of
-      computing a network path or route based on a network graph, and of
-      applying computational constraints during the computation.  The
+   PCE:  A Path Computation Element (PCE) is an entity that is capable
+      of computing a network path or route based on a network graph, and
+      of applying computational constraints during the computation.  The
       PCE entity is an application that can be located within a network
       node or component, on an out-of-network server, etc.  For example,
       a PCE would be able to compute the path of a TE Label Switched
@@ -239,23 +253,21 @@ Table of Contents
       other constraints applicable to the TE LSP service request.
       [RFC4655].
 
-   Domain:
-
-      TE information is the data relating to nodes and TE links that is
-      used in the process of selecting a TE path.  TE information is
-      usually only available within a network.  We call such a zone of
-      visibility of TE information a domain.  An example of a domain may
-      be an IGP area or an Autonomous System.  [RFC7926]
+   Domain:  TE information is the data relating to nodes and TE links
+      that is used in the process of selecting a TE path.  TE
+      information is usually only available within a network.  We call
+      such a zone of visibility of TE information a domain.  An example
+      of a domain may be an IGP area or an Autonomous System.  [RFC7926]
 
    The terminology for describing YANG data models is found in
    [RFC7950].
 
-1.2.  Tree Diagram
+1.3.  Tree Diagram
 
    Tree diagrams used in this document follow the notation defined in
    [RFC8340].
 
-1.3.  Prefixes in Data Node Names
+1.4.  Prefixes in Data Node Names
 
    In this document, names of data nodes and other data model objects
    are prefixed using the standard prefix associated with the
@@ -268,16 +280,14 @@ Table of Contents
             +----------+--------------------------+-----------+
             | te       | ietf-te                  | [RFCYYYY] |
             +----------+--------------------------+-----------+
-            | te-pc    | ietf-te-path-computation | RFCXXXX   |
+            | te-pc    | ietf-te-path-computation | RFC XXXX  |
             +----------+--------------------------+-----------+
 
               Table 1: Prefixes and corresponding YANG modules
 
-   RFC Editor Note: Please replace XXXX with the RFC number assigned to
-   this document.  Please replace YYYY with the RFC number of
-   [I-D.ietf-teas-yang-te] once it has been published.  Please replace
-   ZZZZ with the RFC number of [I-D.ietf-teas-rfc8776-update] once it
-   has been published.  Please remove this note.
+1.5.  Artwork folding
+
+   This document uses artwork folding [RFC8792] for better formatting.
 
 2.  Use Cases
 
@@ -288,14 +298,13 @@ Table of Contents
    restricted to these use cases but can be used in any other use case
    when deemed useful.
 
-   The presented uses cases have been grouped, depending on the
-   different underlying topologies: Packet/Optical Integration
-   (Section 2.1); multi-domain Traffic Engineered (TE) Networks
-   (Section 2.2); and Data Center Interconnections (Section 2.3).  Use
-   cases in Section 2.4 and Section 2.5 respectively present how to
-   apply this YANG data model for standard multi-domain PCE i.e.
-   Backward Recursive Path Computation [RFC5441] and Hierarchical PCE
-   [RFC6805].
+   The presented use cases have been grouped, depending on the different
+   underlying topologies: Packet/Optical Integration (Section 2.1);
+   multi-domain Traffic Engineered (TE) Networks (Section 2.2); and Data
+   Center Interconnections (Section 2.3).  Use cases in Section 2.4 and
+   Section 2.5 respectively present how to apply this YANG data model
+   for standard multi-domain PCE i.e.  Backward Recursive Path
+   Computation [RFC5441] and Hierarchical PCE [RFC6805].
 
 2.1.  Packet/Optical Integration
 
@@ -489,7 +498,7 @@ Table of Contents
 2.2.  Multi-domain TE networks
 
    In this use case there are two TE domains which are interconnected
-   together by multiple inter-domains links.
+   together by multiple inter-domain links.
 
    A possible example could be a multi-domain optical network.
 
@@ -1260,7 +1269,7 @@ Table of Contents
    the same as the path returned by path computation, its metrics and
    constraints are "good enough" and the path verification passes
    successfully.  In the few corner cases where the path verification
-   fails, it is possible repeat the whole process (path computation,
+   fails, it is possible to repeat the whole process (path computation,
    path set-up and path verification).
 
    In case it is required to set up at T2 exactly the same path computed
@@ -1369,10 +1378,10 @@ Table of Contents
 
       This possibility is useful when multiple paths are computed but,
       at most, only one is set up (e.g., in multi-domain path
-      computation scenario scenarios).  After the selected path has been
-      set up (e.g, in one domain during multi-domain path set-up), all
-      the other alternative computed paths can be automatically deleted
-      by the underlying controller (since no longer needed).  The client
+      computation scenarios).  After the selected path has been set up
+      (e.g, in one domain during multi-domain path set-up), all the
+      other alternative computed paths can be automatically deleted by
+      the underlying controller (since no longer needed).  The client
       can also request, using the Path Delete RPC request, the
       underlying controller to remove all the computed paths, if none of
       them is going to be set up (e.g., in a transit domain not being
@@ -1395,7 +1404,7 @@ Table of Contents
    computation, would reduce the protocol overhead and it would consume
    less resources (e.g., threads in the client and server).
 
-   In the context of a typical multi-domain TE network, there could
+   In the context of a typical multi-domain TE network, there could be
    multiple choices for the ingress/egress points of a domain and the
    Multi-Domain Controller needs to request path computation between all
    the ingress/egress pairs to select the best pair.  For example, in
@@ -1461,11 +1470,11 @@ Table of Contents
    "svec" container emulating the syntax of the Synchronization VECtor
    (SVEC) PCEP object, defined in [RFC5440].
 
-      +-- synchronization* []
+      +-- synchronization* [] {svec}?
          +-- svec
          |  +-- relaxable?      boolean
          |  +-- disjointness?   te-path-disjointness
-         |  +-- request-id*     uint32
+         |  +-- request-id*     leafref
          +-- svec-constraints
          |  +-- path-metric-bound* [metric-type]
          |     +-- metric-type    identityref
@@ -1479,12 +1488,13 @@ Table of Contents
          |     +-- usage    identityref
          |     +-- names*   string
          +-- exclude-objects
-         |  +-- excludes* []
+         |  +-- exclude-object* []
          |     +-- (type)?
          |        +--:(numbered-node-hop)
          |        |  +-- numbered-node-hop
-         |        |     +-- node-id     te-node-id
-         |        |     +-- hop-type?   te-hop-type
+         |        |     +-- node-id-uri?   nw:node-id
+         |        |     +-- node-id?       te-node-id
+         |        |     +-- hop-type?      te-hop-type
          |        +--:(numbered-link-hop)
          |        |  +-- numbered-link-hop
          |        |     +-- link-tp-id    te-tp-id
@@ -1492,10 +1502,12 @@ Table of Contents
          |        |     +-- direction?    te-link-direction
          |        +--:(unnumbered-link-hop)
          |        |  +-- unnumbered-link-hop
-         |        |     +-- link-tp-id    te-tp-id
-         |        |     +-- node-id       te-node-id
-         |        |     +-- hop-type?     te-hop-type
-         |        |     +-- direction?    te-link-direction
+         |        |     +-- link-tp-id-uri?   nt:tp-id
+         |        |     +-- link-tp-id?       te-tp-id
+         |        |     +-- node-id-uri?      nw:node-id
+         |        |     +-- node-id?          te-node-id
+         |        |     +-- hop-type?         te-hop-type
+         |        |     +-- direction?        te-link-direction
          |        +--:(as-number)
          |        |  +-- as-number-hop
          |        |     +-- as-number    inet:as-number
@@ -1582,7 +1594,7 @@ Table of Contents
 
        |  +-- request-id                            uint32
        |  ...
-       |  +-- requested-metrics* [metric-type]
+       |  +-- requested-metric* [metric-type]
        |  |  +-- metric-type    identityref
        |  +-- return-srlgs?                         boolean
        |  +-- return-affinities?                    boolean
@@ -1607,7 +1619,7 @@ Table of Contents
    secondary paths of a protected tunnel), the set of attributes that
    are intended to be configured on per-tunnel basis rather than on per-
    path basis are common to all these path requests.  These attributes
-   includes both attributes which can be configured only a per-tunnel
+   include both attributes which can be configured only a per-tunnel
    basis (e.g., tunnel-name, source/destination TTP, encoding and
    switching-type) as well attributes which can be configured both on a
    per-tunnel and on a per-path basis (e.g., the te-bandwidth or the
@@ -1616,26 +1628,35 @@ Table of Contents
    Therefore, a tunnel-attributes list is defined, within the path
    computation request RPC:
 
-       +-- tunnel-attributes* [tunnel-name]
+       +-- tunnel-attributes-set* [tunnel-name]
        |  +-- tunnel-name               string
        |  +-- encoding?                 identityref
        |  +-- switching-type?           identityref
-       |  +-- source?                   te-types:te-node-id
-       |  +-- destination?              te-types:te-node-id
-       |  +-- src-tunnel-tp-id?         binary
-       |  +-- dst-tunnel-tp-id?         binary
+       |  +-- source
+       |  |  +-- node-id?        nw:node-id
+       |  |  +-- te-node-id?     te-types:te-node-id
+       |  |  +-- tunnel-tp-id?   binary
+       |  +-- destination
+       |  |  +-- node-id?        nw:node-id
+       |  |  +-- te-node-id?     te-types:te-node-id
+       |  |  +-- tunnel-tp-id?   binary
        |  +-- bidirectional?            boolean
        |  +-- association-objects
        |  |  ...
        |  +-- protection-type?          identityref
        |  +-- restoration-type?         identityref
        |  +-- restoration-scheme?       identityref
+       |  +-- network-id?               nw:network-id
        |  +-- te-topology-identifier
        |  |  +-- provider-id?   te-global-id
        |  |  +-- client-id?     te-global-id
        |  |  +-- topology-id?   te-topology-id
        |  +-- te-bandwidth
        |  |  ...
+       |  +-- link-protection?          identityref
+       |  +-- setup-priority?           uint8
+       |  +-- hold-priority?            uint8
+       |  +-- signaling-type?           identityref
        |  +-- link-protection?          identityref
        |  +-- setup-priority?           uint8
        |  +-- hold-priority?            uint8
@@ -1789,6 +1810,7 @@ Table of Contents
    candidate secondary path:
 
        |  |  |        |  +-- secondary-path
+       |  |  |        |  +-- secondary-path
        |  |  |        |     ...
        |  |  |        |     +-- primary-path-ref* []
        |  |  |        |        +-- (primary-path-exist)
@@ -1856,7 +1878,7 @@ Table of Contents
 
 5.4.  Multi-Layer Path Computation
 
-   The models supports requesting multi-layer path computation following
+   The model supports requesting multi-layer path computation following
    the same approach based on dependency tunnels, as defined in
    [I-D.ietf-teas-yang-te].
 
@@ -1867,10 +1889,10 @@ Table of Contents
 
        |     +-- dependency-tunnels
        |     |  +-- dependency-tunnel* [name]
-       |     |  |  +-- name              -> /te:te/tunnels/tunnel/name
+       |     |  |  +-- name              tunnel-ref
        |     |  |  +-- encoding?         identityref
        |     |  |  +-- switching-type?   identityref
-       |     |  +-- dependency-tunnel-attributes* [name]
+       |     |  +-- dependency-tunnel-attributes-set* [name]
        |     |     +-- name              leafref
        |     |     +-- encoding?         identityref
        |     |     +-- switching-type?   identityref
@@ -1882,9 +1904,16 @@ Table of Contents
 
        |     +-- hierarchical-link
        |        +-- enable?                   boolean
+       |        +-- local-node-id?            nw:node-id
        |        +-- local-te-node-id?         te-types:te-node-id
+       |        +-- local-link-tp-id?         nt:tp-id
        |        +-- local-te-link-tp-id?      te-types:te-tp-id
+       |        +-- remote-node-id?           nw:node-id
+       |        +-- remote-link-tp-id?        nt:tp-id
+       |        +-- remote-te-link-tp-id?     te-types:te-tp-id
        |        +-- remote-te-node-id?        te-types:te-node-id
+       |        +--ro link-id?                  nt:link-id
+       |        +-- network-id?               nw:network-id
        |        +-- te-topology-identifier
        |           +-- provider-id?   te-global-id
        |           +-- client-id?     te-global-id
@@ -1898,10 +1927,1244 @@ Table of Contents
 
 6.  YANG data model for TE path computation
 
-6.1.  Tree diagram
+   <CODE BEGINS> file "ietf-te-path-computation@2026-12-11.yang"
+   module ietf-te-path-computation {
+     yang-version 1.1;
+     namespace "urn:ietf:params:xml:ns:yang:ietf-te-path-computation";
+     prefix te-pc;
 
-   Figure 11 below shows the tree diagram of the YANG data model defined
-   in module ietf-te-path-computation.yang, defined in Section 6.2.
+     import ietf-te {
+       prefix te;
+       reference
+         "RFC YYYY: A YANG Data Model for Traffic Engineering Tunnels
+                    and Interfaces";
+     }
+     import ietf-te-types {
+       prefix te-types;
+       reference
+         "RFC ZZZZ: Updated Common YANG Data Types for Traffic
+                    Engineering";
+     }
+
+     organization
+       "Traffic Engineering Architecture and Signaling (TEAS)
+        Working Group";
+     contact
+       "WG Web: <https://datatracker.ietf.org/wg/teas/>
+        WG List:  <mailto:teas@ietf.org>
+
+        Editor:   Italo Busi
+                  <mailto:italo.busi@huawei.com>
+
+        Editor:   Sergio Belotti
+                  <mailto:sergio.belotti@nokia.com>
+
+        Editor:   Victor Lopez
+                  <mailto:victor.lopez@nokia.com>
+
+        Editor:   Oscar Gonzalez de Dios
+                  <mailto:oscar.gonzalezdedios@telefonica.com>
+
+        Editor:   Anurag Sharma
+                  <mailto:ansha@google.com>
+
+        Editor:   Yan Shi
+                  <mailto:shiyan49@chinaunicom.cn>
+
+        Editor:   Ricard Vilalta
+                  <mailto:ricard.vilalta@cttc.es>
+
+        Editor:   Karthik Sethuraman
+                  <mailto:karthik.sethuraman@necam.com>
+
+        Editor:   Michael Scharf
+                  <mailto:michael.scharf@gmail.com>
+
+        Editor:   Daniele Ceccarelli
+                  <mailto:daniele.ceccarelli@ericsson.com>
+
+       ";
+     description
+       "This module defines a YANG data model for requesting Traffic
+        Engineering (TE) path computation. The YANG data model defined
+        in this document augments the RPCs defined in the generic TE
+        module (ietf-te).
+
+        The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
+        NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
+        'MAY', and 'OPTIONAL' in this document are to be interpreted as
+        described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
+        they appear in all capitals, as shown here.
+
+        Copyright (c) 2026 IETF Trust and the persons identified as
+        authors of the code.  All rights reserved.
+
+        Redistribution and use in source and binary forms, with or
+        without modification, is permitted pursuant to, and subject to
+        the license terms contained in, the Revised BSD License set
+        forth in Section 4.c of the IETF Trust's Legal Provisions
+        Relating to IETF Documents
+        (https://trustee.ietf.org/license-info).
+
+        All revisions of IETF and IANA published modules can be found
+        at the YANG Parameters registry group
+        (https://www.iana.org/assignments/yang-parameters).
+
+        This version of this YANG module is part of RFC XXXX; see
+        the RFC itself for full legal notices.";
+
+     revision 2026-12-11 {
+       description
+         "Initial revision.";
+       reference
+         "RFC XXXX: A YANG Data Model for requesting path computation";
+     }
+
+     /*
+      * Features
+      */
+
+     feature svec {
+       description
+         "This feature indicates that the server supports synchronized
+          path computation requests.";
+       reference
+         "RFC 5440: Path Computation Element (PCE) Communication
+                    Protocol (PCEP), Section 7.13";
+     }
+
+     feature compute-priority {
+       description
+         "This feature indicates that the server supports path
+          computation request's priority.";
+       reference
+         "RFC 5440: Path Computation Element (PCE) Communication
+                    Protocol (PCEP), Section 7.4.1";
+     }
+
+     /*
+      * Identities
+      */
+
+     identity tunnel-action-path-compute-delete {
+       base te-types:tunnel-action-type;
+       description
+         "Action type to delete the transient states
+          of computed paths.";
+       reference
+         "RFC XXXX: A YANG Data Model for requesting path computation,
+                    Section 3.3.1";
+     }
+
+     /*
+      * Groupings
+      */
+
+     grouping protection-restoration-properties {
+       description
+         "This grouping defines the restoration and protection types
+          for a path in the path computation request.";
+       leaf protection-type {
+         type identityref {
+           base te-types:lsp-protection-type;
+         }
+         default "te-types:lsp-protection-unprotected";
+         description
+           "LSP protection type.";
+       }
+       leaf restoration-type {
+         type identityref {
+           base te-types:lsp-restoration-type;
+         }
+         default "te-types:lsp-restoration-restore-any";
+         description
+           "LSP restoration type.";
+       }
+       leaf restoration-scheme {
+         type identityref {
+           base te-types:restoration-scheme-type;
+         }
+         default "te-types:restoration-scheme-preconfigured";
+         description
+           "LSP restoration scheme.";
+       }
+     }
+
+     grouping requested-info {
+       description
+         "This grouping defines the information which is requested
+          (e.g., metrics), in the path computation request, to be
+          returned in the path computation response.";
+       list requested-metric {
+         key "metric-type";
+         description
+           "The list of the requested metrics.
+
+            The metrics listed here MUST be returned in the response.
+            Returning other metrics in the response is OPTIONAL.";
+         leaf metric-type {
+           type identityref {
+             base te-types:path-metric-type;
+           }
+           description
+             "The metric requested to be returned in the response.";
+         }
+       }
+       leaf return-srlgs {
+         type boolean;
+         default "false";
+         description
+           "If true, path Shared Risk Link Groups (SRLGs) MUST be
+            returned in the response.
+            If false, returning path SRLGs in the response OPTIONAL.";
+       }
+       leaf return-affinities {
+         type boolean;
+         default "false";
+         description
+           "If true, path affinities MUST be returned in the response.
+            If false, returning path affinities in the response is
+            OPTIONAL.";
+       }
+     }
+
+     grouping requested-state {
+       description
+         "Configuration for the transient state used
+          to report the computed path.";
+       container requested-state {
+         presence
+           "Request temporary reporting of the computed path state";
+         description
+           "Configures attributes for the temporary reporting of the
+            computed path state (e.g., expiration timer).
+
+            When not present, it indicates a request for a stateless
+            path computation with no reporting of computed path
+            states.";
+         leaf timer {
+           type uint16;
+           units "minutes";
+           default "10";
+           description
+             "The timeout after which the transient state reporting
+              the computed path SHOULD be removed.";
+         }
+         leaf transaction-id {
+           type string;
+           description
+             "The transaction-id associated with this path computation
+              to be used for fast deletion of the transient states
+              associated with multiple path computations.
+
+              This transaction-id can be used to explicitly delete all
+              the transient states of all the computed paths associated
+              with the same transaction-id.
+
+              When one path associated with a transaction-id is setup,
+              the transient states of all the other computed paths
+              with the same transaction-id are automatically removed.
+
+              If not specified, the transient state is removed only
+              when the timer expires.";
+         }
+       }
+     }
+
+     grouping reported-state {
+       description
+         "This grouping defines the information, returned in the path
+          computation response, reporting the transient state related
+          to the computed path.";
+       leaf tunnel-ref {
+         type te:tunnel-ref;
+         description
+           "
+            Reference to the tunnel that reports the transient state
+            of the computed path.
+
+            If no transient state is created, this attribute is
+            omitted.
+           ";
+       }
+       choice path-role {
+         description
+           "The transient state of the computed path can be reported
+            as a primary, primary-reverse, secondary or
+            a secondary-reverse path of a te-tunnel.";
+         case primary {
+           leaf primary-path-ref {
+             type leafref {
+               path "/te:te/te:tunnels/"
+                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
+                  + "te:primary-paths/te:primary-path/"
+                  + "te:name";
+             }
+             must '../tunnel-ref' {
+               description
+                 "The primary-path name can only be reported
+                  if the tunnel name is also reported.";
+             }
+             description
+               "
+                Reference to the primary-path that reports
+                the transient state of the computed path.
+
+                If no transient state is created,
+                this attribute is omitted.
+               ";
+           }
+         }
+         case primary-reverse {
+           leaf primary-reverse-path-ref {
+             type leafref {
+               path "/te:te/te:tunnels/"
+                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
+                  + "te:primary-paths/te:primary-path/"
+                  + "te:name";
+             }
+             must '../tunnel-ref' {
+               description
+                 "The primary-reverse-path name can only be reported
+                  if the tunnel name is also reported.";
+             }
+             description
+               "
+                Reference to the primary-reverse-path that reports
+                the transient state of the computed path.
+
+                If no transient state is created,
+                this attribute is omitted.
+               ";
+           }
+         }
+         case secondary {
+           leaf secondary-path-ref {
+             type leafref {
+               path "/te:te/te:tunnels/"
+                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
+                  + "te:secondary-paths/te:secondary-path/"
+                  + "te:name";
+             }
+             must '../tunnel-ref' {
+               description
+                 "The secondary-path name can only be reported
+                  if the tunnel name is also reported.";
+             }
+             description
+               "
+                Reference to the secondary-path that reports
+                the transient state of the computed path.
+
+                If no transient state is created,
+                this attribute is omitted.
+               ";
+           }
+         }
+         case secondary-reverse {
+           leaf secondary-reverse-path-ref {
+             type leafref {
+               path "/te:te/te:tunnels/"
+                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
+                  + "te:secondary-reverse-paths/"
+                  + "te:secondary-reverse-path/te:name";
+             }
+             must '../tunnel-ref' {
+               description
+                 "The secondary-reverse-path name can only be reported
+                  if the tunnel name is also reported.";
+             }
+             description
+               "
+                Reference to the secondary-reverse-path that reports
+                the transient state of the computed path.
+
+                If no transient state is created,
+                this attribute is omitted.
+               ";
+           }
+         }
+       }
+     }
+
+     grouping synchronization-constraints {
+       description
+         "Global constraints applicable to synchronized path
+          computation requests.";
+       container svec-constraints {
+         description
+           "The global SVEC constraints.";
+         list path-metric-bound {
+           key "metric-type";
+           description
+             "The list of metric bounds applied to synchronized paths.";
+           leaf metric-type {
+             type identityref {
+               base te-types:svec-metric-type;
+             }
+             description
+               "SVEC metric type.";
+             reference
+               "RFC 5541: Encoding of Objective Functions in the Path
+                          Computation Element Communication Protocol
+                          (PCEP)";
+           }
+           leaf upper-bound {
+             type uint64;
+             description
+               "Upper bound on SVEC metric.";
+           }
+         }
+       }
+       uses te-types:generic-path-srlgs;
+       container exclude-objects {
+         description
+           "The resources to be excluded from synchronized path
+            computation.";
+         list exclude-object {
+           description
+             "List of Explicit Route Objects to always exclude
+              from synchronized path computation.";
+           uses te-types:explicit-route-hop;
+         }
+       }
+     }
+
+     grouping synchronization-optimization {
+       description
+         "Optimizations applicable to synchronized path
+          computation requests.";
+       container optimizations {
+         description
+           "The optimizations to apply when computing a synchronized
+            set of paths.";
+         choice algorithm {
+           description
+             "Optimizations algorithm.";
+           case metric {
+             if-feature "te-types:path-optimization-metric";
+             list optimization-metric {
+               key "metric-type";
+               description
+                 "svec path metric type.";
+               leaf metric-type {
+                 type identityref {
+                   base te-types:svec-metric-type;
+                 }
+                 description
+                   "TE path metric type usable for computing a set of
+                    synchronized requests.";
+               }
+               leaf weight {
+                 type uint8;
+                 description
+                   "Metric normalization weight.";
+               }
+             }
+           }
+           case objective-function {
+             if-feature "te-types:path-optimization-objective-function";
+             container objective-function {
+               description
+                 "The objective function container that includes
+                  attributes to impose when computing a TE path.";
+               leaf objective-function-type {
+                 type identityref {
+                   base te-types:svec-objective-function-type;
+                 }
+                 description
+                   "Objective function entry.";
+               }
+             }
+           }
+         }
+       }
+     }
+
+     grouping synchronization-info {
+       description
+         "Information for synchronized path computation requests.";
+       list synchronization {
+         description
+           "List of Synchronization VECtors.";
+         container svec {
+           description
+             "The Synchronization VECtor parameters.";
+           leaf relaxable {
+             type boolean;
+             default "true";
+             description
+               "If this leaf is true, taking into account this svec is
+                OPTIONAL and the path computation process is
+                free to ignore svec content.
+                Otherwise, it MUST take into account this svec.";
+           }
+           uses te-types:generic-path-disjointness;
+           leaf-list request-id {
+             type leafref {
+               path "/te:tunnels-path-compute/te:path-compute-info/"
+                  + "te-pc:path-request/te-pc:request-id";
+             }
+             description
+               "This list reports the set of path computation
+                requests that are requested to be synchronized.";
+           }
+         }
+         uses synchronization-constraints;
+         uses synchronization-optimization;
+       }
+     }
+
+     /*
+      * Augment TE RPCs
+      */
+
+     augment "/te:tunnels-path-compute/te:input/te:path-compute-info" {
+       description
+         "Augments Path Computation RPC input.";
+       list path-request {
+         key "request-id";
+         description
+           "The list of the requested paths to be computed.";
+         leaf request-id {
+           type uint32;
+           mandatory true;
+           description
+             "Each path computation request is uniquely identified
+              within the RPC request by the request-id.";
+         }
+         leaf compute-priority {
+           if-feature "compute-priority";
+           type uint8 {
+             range "0..7";
+           }
+           default "0";
+           description
+             "The path computation request's priority (from 1 to 7)
+              which can be used to constraint the order by which the
+              path computation server processes the path computation
+              requests.
+
+              A higher numerical value of the priority field reflects a
+              higher priority.
+
+              It MUST be set to the default value (i.e., 0) when
+              unused.";
+           reference
+             "RFC 5440: Path Computation Element (PCE) Communication
+                        Protocol (PCEP), Section 7.4.1";
+         }
+         choice tunnel-attributes {
+           default "value";
+           description
+             "Whether the tunnel attributes are specified by value
+              within this path computation request or by reference.
+              The reference could be either to an existing te-tunnel
+              or to an entry in the tunnel-attributes list.";
+           case reference {
+             container tunnel-reference {
+               description
+                 "Attributes for a requested path that belongs to
+                  either an existing te-tunnel or to an entry in the
+                  tunnel-attributes list.";
+               choice tunnel-exist {
+                 mandatory true;
+                 description
+                   "Whether the tunnel reference is to an existing
+                    te-tunnel or to an entry in the tunnel-attributes
+                    list.";
+                 case tunnel-ref {
+                   leaf tunnel-ref {
+                     type te:tunnel-ref;
+                     mandatory true;
+                     description
+                       "The referenced te-tunnel instance.";
+                   }
+                 }
+                 case tunnel-attributes-ref {
+                   leaf tunnel-attributes-ref {
+                     type leafref {
+                       path "/te:tunnels-path-compute/"
+                          + "te:path-compute-info/"
+                          + "te-pc:tunnel-attributes-set/"
+                          + "te-pc:tunnel-name";
+                     }
+                     mandatory true;
+                     description
+                       "The referenced te-tunnel instance.";
+                   }
+                 }
+               }
+               leaf path-name {
+                 type string;
+                 description
+                   "TE path name.";
+               }
+               choice path-role {
+                 mandatory true;
+                 description
+                   "Whether this path is a primary, or a reverse
+                    primary, or a secondary, or a reverse secondary
+                    path.";
+                 case primary-path {
+                   container primary-path {
+                     presence "Indicates that the requested path
+                               is a primary path";
+                     description
+                       "TE primary path.";
+                     uses te:path-forward-properties;
+                     uses te:k-requested-paths;
+                   }
+                 }
+                 case secondary-path {
+                   container secondary-path {
+                     description
+                       "TE secondary path.";
+                     leaf secondary-reverse-path {
+                       type leafref {
+                         path "/te:tunnels-path-compute/"
+                            + "te:path-compute-info/"
+                            + "te-pc:path-request/te-pc:request-id";
+                       }
+                       description
+                         "A reference to the reverse secondary path
+                          when co-routed with the secondary path.";
+                     }
+                     leaf preference {
+                       type uint8 {
+                         range "1..255";
+                       }
+                       default "1";
+                       description
+                         "Specifies a preference for this path. The
+                          lower the number higher the preference.";
+                     }
+                     uses protection-restoration-properties;
+                     list primary-path-ref {
+                       min-elements 1;
+                       description
+                         "The list of primary paths that reference
+                          this path as a candidate secondary path.";
+                       choice primary-path-exist {
+                         mandatory true;
+                         description
+                           "Whether the path reference is to an existing
+                            te-tunnel path or to another path request.";
+                         case path-ref {
+                           leaf primary-path-ref {
+                             type leafref {
+                               path "/te:te/te:tunnels/te:tunnel"
+                                  + "[te:name=current()/../../../"
+                                  + "tunnel-ref]/te:primary-paths/"
+                                  + "te:primary-path/te:name";
+                             }
+                             must '../../../tunnel-ref' {
+                               description
+                                 "The primary-path can be referenced
+                                  if also the tunnel is referenced.";
+                             }
+                             mandatory true;
+                             description
+                               "The referenced primary path.";
+                           }
+                         }
+                         case path-request-ref {
+                           leaf path-request-ref {
+                             type leafref {
+                               path "/te:tunnels-path-compute/"
+                                  + "te:path-compute-info/"
+                                  + "te-pc:path-request/"
+                                  + "te-pc:request-id";
+                             }
+                             mandatory true;
+                             description
+                               "The referenced primary path request.";
+                           }
+                         }
+                       }
+                     }
+                   }
+                 }
+                 case primary-reverse-path {
+                   container primary-reverse-path {
+                     description
+                       "TE primary reverse path.";
+                     choice primary-path-exist {
+                       mandatory true;
+                       description
+                         "Whether the path reference to the primary
+                          paths for which this path is the reverse-path
+                          is to an existing te-tunnel path or to
+                          another path request.";
+                       case path-ref {
+                         leaf primary-path-ref {
+                           type leafref {
+                             path "/te:te/te:tunnels/te:tunnel[te:name"
+                                + "=current()/../../tunnel-ref]/"
+                                + "te:primary-paths/te:primary-path/"
+                                + "te:name";
+                           }
+                           must '../../tunnel-ref' {
+                             description
+                               "The primary-path can be referenced
+                                if also the tunnel is referenced.";
+                           }
+                           mandatory true;
+                           description
+                             "The referenced primary path.";
+                         }
+                       }
+                       case path-request-ref {
+                         leaf path-request-ref {
+                           type leafref {
+                             path "/te:tunnels-path-compute/"
+                                + "te:path-compute-info/"
+                                + "te-pc:path-request/"
+                                + "te-pc:request-id";
+                           }
+                           mandatory true;
+                           description
+                             "The referenced primary path request.";
+                         }
+                       }
+                     }
+                   }
+                 }
+                 case secondary-reverse-path {
+                   container secondary-reverse-path {
+                     description
+                       "TE secondary reverse path.";
+                     leaf preference {
+                       type uint8 {
+                         range "1..255";
+                       }
+                       default "1";
+                       description
+                         "Specifies a preference for this path. The
+                          lower the number higher the preference.";
+                     }
+                     uses protection-restoration-properties;
+                     list primary-reverse-path {
+                       min-elements 1;
+                       description
+                         "The list of primary reverse paths that
+                          reference this path as a candidate
+                          secondary reverse path.";
+                       choice primary-reverse-path-exist {
+                         mandatory true;
+                         description
+                           "Whether the path reference is to an existing
+                            te-tunnel path or to another path request.";
+                         case path-ref {
+                           leaf primary-path-ref {
+                             type leafref {
+                               path "/te:te/te:tunnels/te:tunnel"
+                                  + "[te:name=current()/../../../"
+                                  + "tunnel-ref]/te:primary-paths/"
+                                  + "te:primary-path/te:name";
+                             }
+                             must '../../../tunnel-ref' {
+                               description
+                                 "The primary-path can be referenced
+                                  if also the tunnel is referenced.";
+                             }
+                             mandatory true;
+                             description
+                               "The referenced primary path.";
+                           }
+                         }
+                         case path-request-ref {
+                           leaf path-request-ref {
+                             type leafref {
+                               path "/te:tunnels-path-compute/"
+                                  + "te:path-compute-info/"
+                                  + "te-pc:path-request/"
+                                  + "te-pc:request-id";
+                             }
+                             mandatory true;
+                             description
+                               "The referenced primary reverse path
+                                request.";
+                           }
+                         }
+                       }
+                     }
+                   }
+                 }
+               }
+             }
+           }
+           case value {
+             leaf tunnel-name {
+               type string;
+               description
+                 "TE tunnel name.";
+             }
+             leaf path-name {
+               type string;
+               description
+                 "TE path name.";
+             }
+             choice path-role {
+               when "not (./source) and not (./destination)" {
+                 description
+                   "When the tunnel attributes are specified by value
+                    within this path computation, it is assumed that the
+                    requested path will be the only path of a tunnel.
+
+                    If the requested path is a transit segment path
+                    (i.e., the source and destination containers are
+                    not present), it could be of any type. Otherwise it
+                    could only be a primary path.";
+                 reference
+                   "RFC XXXX: A YANG Data Model for requesting path
+                              computation, Section 5.3.1";
+               }
+               default "primary-path";
+               description
+                 "Indicates whether the requested path is a primary
+                  path, a secondary path, a reverse primary path or a
+                  reverse secondary path.";
+               case primary-path {
+                 description
+                   "The requested path is a primary path.";
+               }
+               container secondary-path {
+                 presence
+                   "Indicates that the requested path is a secondary
+                    path.";
+                 description
+                   "The name of the primary path which the requested
+                    secondary path belongs to.";
+                 leaf primary-path-name {
+                   type string;
+                   description
+                     "TE primary path name.";
+                 }
+               }
+               container primary-reverse-path {
+                 presence
+                   "Indicates that the requested path is a primary
+                    reverse path.";
+                 description
+                   "The name of the primary path which the requested
+                    primary reverse path belongs to.";
+                 leaf primary-path-name {
+                   type string;
+                   description
+                     "TE primary path name.";
+                 }
+               }
+               container secondary-reverse-path {
+                 presence
+                   "Indicates that the requested path is a secondary
+                    reverse path.";
+                 description
+                   "The names of the primary path and of the primary
+                    reverse path which the requested secondary reverse
+                    path belongs to.";
+                 leaf primary-path-name {
+                   type string;
+                   description
+                     "TE primary path name.";
+                 }
+                 leaf primary-reverse-path-name {
+                   type string;
+                   description
+                     "TE primary reverse path name.";
+                 }
+               }
+             }
+             uses te:k-requested-paths;
+             uses te-types:encoding-and-switching-type;
+             uses te:tunnel-common-attributes;
+             uses te-types:te-topology-identifier;
+           }
+         }
+         uses te:path-compute-info;
+         uses requested-info;
+         uses requested-state;
+       }
+       list tunnel-attributes-set {
+         key "tunnel-name";
+         description
+           "The list of the set of tunnel attributes common to multiple
+            request paths.";
+         leaf tunnel-name {
+           type string;
+           description
+             "TE tunnel name.";
+         }
+         uses te-types:encoding-and-switching-type;
+         uses te:tunnel-common-attributes;
+         uses te:tunnel-associations-properties;
+         uses protection-restoration-properties;
+         uses te-types:tunnel-constraints;
+         uses te:tunnel-hierarchy-properties {
+           augment "hierarchy/dependency-tunnels" {
+             description
+               "Augment with the list of dependency tunnel requests.";
+             list dependency-tunnel-attributes-set {
+               key "name";
+               description
+                 "A tunnel request entry that this tunnel request can
+                  potentially depend on.";
+               leaf name {
+                 type leafref {
+                   path "/te:tunnels-path-compute/"
+                      + "te:path-compute-info/"
+                      + "te-pc:tunnel-attributes-set/"
+                      + "te-pc:tunnel-name";
+                 }
+                 description
+                   "Dependency tunnel request name.";
+               }
+               uses te-types:encoding-and-switching-type;
+             }
+           }
+         }
+       }
+       uses synchronization-info {
+         if-feature "svec";
+       }
+     }
+
+     augment "/te:tunnels-path-compute/te:output/"
+           + "te:path-compute-result" {
+       description
+         "Augments Path Computation RPC output.";
+       list response {
+         key "response-id";
+         config false;
+         description
+           "The list of responses corresponding to each path
+            computation request.";
+         leaf response-id {
+           type uint32;
+           description
+             "The response-id has the same value of the
+              corresponding request-id.";
+         }
+         uses te:path-computation-response;
+         uses reported-state;
+       }
+     }
+
+     augment "/te:tunnels-actions/te:input/te:tunnel-info/"
+           + "te:filter-type" {
+       description
+         "Augment Tunnels Action RPC input filter types.";
+       reference
+         "RFC XXXX: A YANG Data Model for requesting path computation,
+                    Section 3.3.1";
+       case path-compute-transactions {
+         when "derived-from-or-self(../te:action-info/te:action, "
+            + "'te-pc:tunnel-action-path-compute-delete')";
+         description
+           "Apply the path delete action to the transient states of
+            computed paths selected based on transaction-id values.";
+         leaf-list path-compute-transaction-id {
+           type string;
+           description
+             "The list of the transaction-id values of the
+              transient states to be deleted.";
+         }
+       }
+     }
+
+     augment "/te:tunnels-actions/te:output" {
+       description
+         "Augment Tunnels Action RPC output with path delete result.";
+       container path-computed-delete-result {
+         description
+           "The results of the path delete action.";
+         leaf-list path-compute-transaction-id {
+           type string;
+           description
+             "The list of the transaction-id values of the
+              transient states that have been successfully deleted.";
+         }
+       }
+     }
+   }
+   <CODE ENDS>
+
+                 Figure 11: TE path computation YANG module
+
+7.  IANA Considerations
+
+   IANA is requested to register the following URI in the "ns" registry
+   within the "IETF XML Registry" group [RFC3688]:
+
+      URI: urn:ietf:params:xml:ns:yang:ietf-te-path-computation
+      Registrant Contact: The IESG
+      XML: N/A; the requested URI is an XML namespace.
+
+   IANA is requested to register the following YANG module in the "YANG
+   Module Names" registry [RFC6020] within the "YANG Parameters"
+   registry group.
+
+      Name:         ietf-te-path-computation
+      Maintained by IANA?  N
+      Namespace:    urn:ietf:params:xml:ns:yang:ietf-te-path-computation
+      Prefix:       te-pc
+      Reference:    RFC XXXX
+
+8.  Security Considerations
+
+   This section is modeled after the template described in Section 3.7.1
+   of [RFC9907].
+
+   This document describes use cases of requesting Path Computation
+   using YANG data models, which could be used at the ABNO Control
+   Interface [RFC7491] and/or between controllers in ACTN [RFC8453].  As
+   such, it does not introduce any new security considerations compared
+   to the ones related to YANG specification, ABNO specification and
+   ACTN Framework defined in [RFC7950], [RFC7491] and [RFC8453].
+
+   The "ietf-te-path-computation" YANG module defines a YANG data model
+   that is designed to be accessed via YANG-based management protocols,
+   such as the Network Configuration Protocol (NETCONF) [RFC6241] and
+   RESTCONF [RFC8040].  These YANG-based management protocols (1) have
+   to use a secure transport layer (e.g., SSH [RFC4253], TLS [RFC9846],
+   and QUIC [RFC9000]) and (2) have to use mutual authentication (e.g.,
+   for SSH, the SSH Authentication Protocol [RFC4252]).
+
+   The YANG module defined in this document augments the "tunnels-path-
+   compute" and the "tunnels-actions" RPCs defined in
+   [I-D.ietf-teas-yang-te].  The security considerations provided in
+   [I-D.ietf-teas-yang-te] are also applicable to the YANG module
+   defined in this document.
+
+   The Network Configuration Access Control Model (NACM) [RFC8341]
+   provides the means to restrict access for particular NETCONF or
+   RESTCONF users to a preconfigured subset of all available NETCONF or
+   RESTCONF protocol operations and content.
+
+   Some of the RPC or action operations in this YANG module may be
+   considered sensitive or vulnerable in some network environments.  It
+   is thus important to control access to these operations.
+
+   Specifically, the following operations have particular sensitivities/
+   vulnerabilities:
+
+   *  "/te:tunnels-path-compute/te:input/te:path-compute-info/te-
+      pc:path-request"
+
+      This list requires the computation of one or more paths.  This RPC
+      can also be used for Denial-of-service (DoS) attacks.  The
+      security considerations defined in Section 10.7 of [RFC5440] also
+      apply to the use of this RPC.  The definition of the input
+      shaping/policing mechanisms and of their configuration is outside
+      the scope of this document.
+
+   *  "/te:tunnels-path-compute/te:output/te:path-compute-result/te-
+      pc:response/computed-paths-properties"
+
+      This subtree provides the same information provided by the
+      "te:computed-paths-properties" defined in [I-D.ietf-teas-yang-te].
+      The security considerations provided in [I-D.ietf-teas-yang-te]
+      for the TE tunnel state apply also to this subtree.
+
+   *  "/te:tunnels-path-compute/te:output/te:path-compute-result/te-
+      pc:response/te-pc:tunnel-ref" and "/te:tunnels-path-
+      compute/te:output/te:path-compute-result/te-pc:response/te-
+      pc:path-role"
+
+      These data nodes provide a reference where the same information
+      provided in "te-pc:response/computed-paths-properties" is
+      temporarily stored within the operational datastore (see
+      Section 3.3.1).  Therefore access to this information does not
+      provide any additional security issues beyond those of the
+      information provided with "te-pc:response/computed-paths-
+      properties".
+
+   *  "/te:tunnels-actions/te:input/te:tunnel-info/te:filter-type/te-
+      pc:path-compute-transactions"
+
+      This subtree is used to request the deletion of the transient
+      states of computed paths (see Section 3.3.1).  A malicious use of
+      this action would have no impact on the paths carrying live
+      traffic but it would preclude the client from using the "transient
+      states" to request the set-up of exactly that path, if still
+      available.
+
+   This YANG module uses groupings from other YANG modules that define
+   nodes that may be considered sensitive or vulnerable in network
+   environments.  Refer to the Security Considerations of
+   [I-D.ietf-teas-rfc8776-update] and [I-D.ietf-teas-yang-te] for
+   information as to which nodes may be considered sensitive or
+   vulnerable in network environments.
+
+9.  References
+
+9.1.  Normative References
+
+   [I-D.ietf-teas-rfc8776-update]
+              Busi, I., Guo, A., Liu, X., Saad, T., and I. Bryskin,
+              "Common YANG Data Types for Traffic Engineering", Work in
+              Progress, Internet-Draft, draft-ietf-teas-rfc8776-update-
+              24, 12 June 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-teas-rfc8776-update-24>.
+
+   [I-D.ietf-teas-yang-te]
+              Saad, T., Gandhi, R., Liu, X., Beeram, V. P., and I.
+              Bryskin, "A YANG Data Model for Traffic Engineering
+              Tunnels, Label Switched Paths, and Interfaces", Work in
+              Progress, Internet-Draft, draft-ietf-teas-yang-te-44, 26
+              March 2026, <https://datatracker.ietf.org/doc/html/draft-
+              ietf-teas-yang-te-44>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC5440]  Vasseur, JP., Ed. and JL. Le Roux, Ed., "Path Computation
+              Element (PCE) Communication Protocol (PCEP)", RFC 5440,
+              DOI 10.17487/RFC5440, March 2009,
+              <https://www.rfc-editor.org/rfc/rfc5440>.
+
+   [RFC5441]  Vasseur, JP., Ed., Zhang, R., Bitar, N., and JL. Le Roux,
+              "A Backward-Recursive PCE-Based Computation (BRPC)
+              Procedure to Compute Shortest Constrained Inter-Domain
+              Traffic Engineering Label Switched Paths", RFC 5441,
+              DOI 10.17487/RFC5441, April 2009,
+              <https://www.rfc-editor.org/rfc/rfc5441>.
+
+   [RFC5541]  Le Roux, JL., Vasseur, JP., and Y. Lee, "Encoding of
+              Objective Functions in the Path Computation Element
+              Communication Protocol (PCEP)", RFC 5541,
+              DOI 10.17487/RFC5541, June 2009,
+              <https://www.rfc-editor.org/rfc/rfc5541>.
+
+   [RFC6020]  Bjorklund, M., Ed., "YANG - A Data Modeling Language for
+              the Network Configuration Protocol (NETCONF)", RFC 6020,
+              DOI 10.17487/RFC6020, October 2010,
+              <https://www.rfc-editor.org/rfc/rfc6020>.
+
+   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
+              and A. Bierman, Ed., "Network Configuration Protocol
+              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
+              <https://www.rfc-editor.org/rfc/rfc6241>.
+
+   [RFC7926]  Farrel, A., Ed., Drake, J., Bitar, N., Swallow, G.,
+              Ceccarelli, D., and X. Zhang, "Problem Statement and
+              Architecture for Information Exchange between
+              Interconnected Traffic-Engineered Networks", BCP 206,
+              RFC 7926, DOI 10.17487/RFC7926, July 2016,
+              <https://www.rfc-editor.org/rfc/rfc7926>.
+
+   [RFC7950]  Bjorklund, M., Ed., "The YANG 1.1 Data Modeling Language",
+              RFC 7950, DOI 10.17487/RFC7950, August 2016,
+              <https://www.rfc-editor.org/rfc/rfc7950>.
+
+   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
+              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
+              <https://www.rfc-editor.org/rfc/rfc8040>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
+              Access Control Model", STD 91, RFC 8341,
+              DOI 10.17487/RFC8341, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8341>.
+
+   [RFC8795]  Liu, X., Bryskin, I., Beeram, V., Saad, T., Shah, H., and
+              O. Gonzalez de Dios, "YANG Data Model for Traffic
+              Engineering (TE) Topologies", RFC 8795,
+              DOI 10.17487/RFC8795, August 2020,
+              <https://www.rfc-editor.org/rfc/rfc8795>.
+
+9.2.  Informative References
+
+   [I-D.ietf-ccamp-otn-topo-yang]
+              Zheng, H., Busi, I., Liu, X., Belotti, S., and O. G. de
+              Dios, "A YANG Data Model for Optical Transport Network
+              Topology", Work in Progress, Internet-Draft, draft-ietf-
+              ccamp-otn-topo-yang-21, 16 June 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-ccamp-
+              otn-topo-yang-21>.
+
+   [RFC3688]  Mealling, M., "The IETF XML Registry", BCP 81, RFC 3688,
+              DOI 10.17487/RFC3688, January 2004,
+              <https://www.rfc-editor.org/rfc/rfc3688>.
+
+   [RFC4252]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
+              Authentication Protocol", RFC 4252, DOI 10.17487/RFC4252,
+              January 2006, <https://www.rfc-editor.org/rfc/rfc4252>.
+
+   [RFC4253]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
+              Transport Layer Protocol", RFC 4253, DOI 10.17487/RFC4253,
+              January 2006, <https://www.rfc-editor.org/rfc/rfc4253>.
+
+   [RFC4655]  Farrel, A., Vasseur, J.-P., and J. Ash, "A Path
+              Computation Element (PCE)-Based Architecture", RFC 4655,
+              DOI 10.17487/RFC4655, August 2006,
+              <https://www.rfc-editor.org/rfc/rfc4655>.
+
+   [RFC6805]  King, D., Ed. and A. Farrel, Ed., "The Application of the
+              Path Computation Element Architecture to the Determination
+              of a Sequence of Domains in MPLS and GMPLS", RFC 6805,
+              DOI 10.17487/RFC6805, November 2012,
+              <https://www.rfc-editor.org/rfc/rfc6805>.
+
+   [RFC7446]  Lee, Y., Ed., Bernstein, G., Ed., Li, D., and W. Imajuku,
+              "Routing and Wavelength Assignment Information Model for
+              Wavelength Switched Optical Networks", RFC 7446,
+              DOI 10.17487/RFC7446, February 2015,
+              <https://www.rfc-editor.org/rfc/rfc7446>.
+
+   [RFC7491]  King, D. and A. Farrel, "A PCE-Based Architecture for
+              Application-Based Network Operations", RFC 7491,
+              DOI 10.17487/RFC7491, March 2015,
+              <https://www.rfc-editor.org/rfc/rfc7491>.
+
+   [RFC8340]  Bjorklund, M. and L. Berger, Ed., "YANG Tree Diagrams",
+              BCP 215, RFC 8340, DOI 10.17487/RFC8340, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8340>.
+
+   [RFC8342]  Bjorklund, M., Schoenwaelder, J., Shafer, P., Watsen, K.,
+              and R. Wilton, "Network Management Datastore Architecture
+              (NMDA)", RFC 8342, DOI 10.17487/RFC8342, March 2018,
+              <https://www.rfc-editor.org/rfc/rfc8342>.
+
+   [RFC8453]  Ceccarelli, D., Ed. and Y. Lee, Ed., "Framework for
+              Abstraction and Control of TE Networks (ACTN)", RFC 8453,
+              DOI 10.17487/RFC8453, August 2018,
+              <https://www.rfc-editor.org/rfc/rfc8453>.
+
+   [RFC8454]  Lee, Y., Belotti, S., Dhody, D., Ceccarelli, D., and B.
+              Yoon, "Information Model for Abstraction and Control of TE
+              Networks (ACTN)", RFC 8454, DOI 10.17487/RFC8454,
+              September 2018, <https://www.rfc-editor.org/rfc/rfc8454>.
+
+   [RFC8792]  Watsen, K., Auerswald, E., Farrel, A., and Q. Wu,
+              "Handling Long Lines in Content of Internet-Drafts and
+              RFCs", RFC 8792, DOI 10.17487/RFC8792, June 2020,
+              <https://www.rfc-editor.org/rfc/rfc8792>.
+
+   [RFC9000]  Iyengar, J., Ed. and M. Thomson, Ed., "QUIC: A UDP-Based
+              Multiplexed and Secure Transport", RFC 9000,
+              DOI 10.17487/RFC9000, May 2021,
+              <https://www.rfc-editor.org/rfc/rfc9000>.
+
+   [RFC9846]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
+              Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
+              <https://www.rfc-editor.org/rfc/rfc9846>.
+
+   [RFC9907]  Bierman, A., Boucadair, M., Ed., and Q. Wu, "Guidelines
+              for Authors and Reviewers of Documents Containing YANG
+              Data Models", BCP 216, RFC 9907, DOI 10.17487/RFC9907,
+              March 2026, <https://www.rfc-editor.org/rfc/rfc9907>.
+
+Appendix A.  The Complete Schema Tree
+
+   This appendix presents the complete tree of the YANG data model
+   defined in module "ietf-te-path-computation.yang", defined in
+   Section 6.  See [RFC8340] for an explanation of the symbols used.
 
    =============== NOTE: '\' line wrapping per RFC 8792 ================
 
@@ -2245,14 +3508,14 @@ Table of Contents
        |  |        |     +--:(generic)
        |  |        |        +-- generic?   int32
        |  |        +-- range-bitmap?   yang:hex-string
-       |  +-- requested-metrics* [metric-type]
+       |  +-- requested-metric* [metric-type]
        |  |  +-- metric-type    identityref
        |  +-- return-srlgs?                         boolean
        |  +-- return-affinities?                    boolean
        |  +-- requested-state!
        |     +-- timer?            uint16
        |     +-- transaction-id?   string
-       +-- tunnel-attributes* [tunnel-name]
+       +-- tunnel-attributes-set* [tunnel-name]
        |  +-- tunnel-name               string
        |  +-- encoding?                 identityref
        |  +-- switching-type?           identityref
@@ -2304,7 +3567,7 @@ Table of Contents
        |     |  |  +-- name              tunnel-ref
        |     |  |  +-- encoding?         identityref
        |     |  |  +-- switching-type?   identityref
-       |     |  +-- dependency-tunnel-attributes* [name]
+       |     |  +-- dependency-tunnel-attributes-set* [name]
        |     |     +-- name              leafref
        |     |     +-- encoding?         identityref
        |     |     +-- switching-type?   identityref
@@ -2328,7 +3591,7 @@ Table of Contents
           +-- svec
           |  +-- relaxable?      boolean
           |  +-- disjointness?   te-path-disjointness
-          |  +-- request-id*     uint32
+          |  +-- request-id*     leafref
           +-- svec-constraints
           |  +-- path-metric-bound* [metric-type]
           |     +-- metric-type    identityref
@@ -2342,7 +3605,7 @@ Table of Contents
           |     +-- usage    identityref
           |     +-- names*   string
           +-- exclude-objects
-          |  +-- excludes* []
+          |  +-- exclude-object* []
           |     +-- (type)?
           |        +--:(numbered-node-hop)
           |        |  +-- numbered-node-hop
@@ -2477,1195 +3740,9 @@ Table of Contents
        +--ro path-computed-delete-result
           +--ro path-compute-transaction-id*   string
 
-                Figure 11: TE path computation tree diagram
+                Figure 12: TE path computation tree diagram
 
-6.2.  YANG module
-
-   <CODE BEGINS> file "ietf-te-path-computation@2026-04-20.yang"
-   module ietf-te-path-computation {
-     yang-version 1.1;
-     namespace "urn:ietf:params:xml:ns:yang:ietf-te-path-computation";
-     prefix te-pc;
-
-     import ietf-te {
-       prefix te;
-       reference
-         "RFC YYYY: A YANG Data Model for Traffic Engineering Tunnels
-                    and Interfaces";
-     }
-
-     /* Note: The RFC Editor will replace YYYY with the number assigned
-        to the RFC once draft-ietf-teas-yang-te becomes an RFC.*/
-
-     import ietf-te-types {
-       prefix te-types;
-       reference
-         "RFC ZZZZ: Updated Common YANG Data Types for Traffic
-                    Engineering";
-     }
-
-     /* Note: The RFC Editor will replace ZZZZ with the number assigned
-        to the RFC once draft-ietf-teas-rfc8776-update becomes an RFC.*/
-
-     organization
-       "Traffic Engineering Architecture and Signaling (TEAS)
-        Working Group";
-     contact
-       "WG Web: <https://datatracker.ietf.org/wg/teas/>
-        WG List:  <mailto:teas@ietf.org>
-
-        Editor:   Italo Busi
-                  <mailto:italo.busi@huawei.com>
-
-        Editor:   Sergio Belotti
-                  <mailto:sergio.belotti@nokia.com>
-
-        Editor:   Victor Lopez
-                  <mailto:victor.lopez@nokia.com>
-
-        Editor:   Oscar Gonzalez de Dios
-                  <mailto:oscar.gonzalezdedios@telefonica.com>
-
-        Editor:   Anurag Sharma
-                  <mailto:ansha@google.com>
-
-        Editor:   Yan Shi
-                  <mailto:shiyan49@chinaunicom.cn>
-
-        Editor:   Ricard Vilalta
-                  <mailto:ricard.vilalta@cttc.es>
-
-        Editor:   Karthik Sethuraman
-                  <mailto:karthik.sethuraman@necam.com>
-
-        Editor:   Michael Scharf
-                  <mailto:michael.scharf@gmail.com>
-
-        Editor:   Daniele Ceccarelli
-                  <mailto:daniele.ceccarelli@ericsson.com>
-
-       ";
-     description
-       "This module defines a YANG data model for requesting Traffic
-        Engineering (TE) path computation. The YANG data model defined
-        in this document augments the RPCs defined in the generic TE
-        module (ietf-te).
-
-        The model fully conforms to the
-        Network Management Datastore Architecture (NMDA).
-
-        Copyright (c) 2026 IETF Trust and the persons
-        identified as authors of the code.  All rights reserved.
-
-        Redistribution and use in source and binary forms, with
-        or without modification, is permitted pursuant to, and
-        subject to the license terms contained in, the Revised
-        BSD License set forth in Section 4.c of the IETF Trust's
-        Legal Provisions Relating to IETF Documents
-        (https://trustee.ietf.org/license-info).
-
-        This version of this YANG module is part of RFC XXXX; see
-        the RFC itself for full legal notices.
-
-        The key words 'MUST', 'MUST NOT', 'REQUIRED', 'SHALL', 'SHALL
-        NOT', 'SHOULD', 'SHOULD NOT', 'RECOMMENDED', 'NOT RECOMMENDED',
-        'MAY', and 'OPTIONAL' in this document are to be interpreted as
-        described in BCP 14 (RFC 2119) (RFC 8174) when, and only when,
-        they appear in all capitals, as shown here.";
-
-     // RFC Ed.: replace XXXX with actual RFC number and remove
-     // this note
-     // replace the revision date with the module publication date
-     // the format is (year-month-day)
-
-     revision 2026-04-20 {
-       description
-         "Initial revision";
-       reference
-         "RFC XXXX: A YANG Data Model for requesting path computation";
-     }
-
-     // RFC Ed.: replace XXXX with actual RFC number and remove
-     // this note
-     /*
-      * Features
-      */
-
-     feature svec {
-       description
-         "This feature indicates that the server supports synchronized
-          path computation requests.";
-       reference
-         "RFC 5440: Path Computation Element (PCE) Communication
-                    Protocol (PCEP), Section 7.13";
-     }
-
-     feature compute-priority {
-       description
-         "This feature indicates that the server supports path
-          computation request's priority";
-       reference
-         "RFC 5440: Path Computation Element (PCE) Communication
-                    Protocol (PCEP), Section 7.4.1";
-     }
-
-     /*
-      * Identities
-      */
-
-     identity tunnel-action-path-compute-delete {
-       base te-types:tunnel-action-type;
-       description
-         "Action type to delete the transient states
-          of computed paths.";
-       reference
-         "RFC XXXX: A YANG Data Model for requesting path computation,
-                    Section 3.3.1";
-     }
-
-     /*
-      * Groupings
-      */
-
-     grouping protection-restoration-properties {
-       description
-         "This grouping defines the restoration and protection types
-          for a path in the path computation request.";
-       leaf protection-type {
-         type identityref {
-           base te-types:lsp-protection-type;
-         }
-         default "te-types:lsp-protection-unprotected";
-         description
-           "LSP protection type.";
-       }
-       leaf restoration-type {
-         type identityref {
-           base te-types:lsp-restoration-type;
-         }
-         default "te-types:lsp-restoration-restore-any";
-         description
-           "LSP restoration type.";
-       }
-       leaf restoration-scheme {
-         type identityref {
-           base te-types:restoration-scheme-type;
-         }
-         default "te-types:restoration-scheme-preconfigured";
-         description
-           "LSP restoration scheme.";
-       }
-     } // grouping protection-restoration-properties
-
-     grouping requested-info {
-       description
-         "This grouping defines the information which is requested
-          (e.g., metrics), in the path computation request, to be
-          returned in the path computation response.";
-       list requested-metrics {
-         key "metric-type";
-         description
-           "The list of the requested metrics.
-
-            The metrics listed here MUST be returned in the response.
-            Returning other metrics in the response is OPTIONAL.";
-         leaf metric-type {
-           type identityref {
-             base te-types:path-metric-type;
-           }
-           description
-             "The metric requested to be returned in the response";
-         }
-       }
-       leaf return-srlgs {
-         type boolean;
-         default "false";
-         description
-           "If true, path Shared Risk Link Groups (SRLGs) MUST be
-            returned in the response.
-            If false, returning path SRLGs in the response OPTIONAL.";
-       }
-       leaf return-affinities {
-         type boolean;
-         default "false";
-         description
-           "If true, path affinities MUST be returned in the response.
-            If false, returning path affinities in the response is
-            OPTIONAL.";
-       }
-     } // grouping requested-info
-
-     grouping requested-state {
-       description
-         "Configuration for the transient state used
-          to report the computed path";
-       container requested-state {
-         presence
-           "Request temporary reporting of the computed path state";
-         description
-           "Configures attributes for the temporary reporting of the
-            computed path state (e.g., expiration timer).";
-         leaf timer {
-           type uint16;
-           units "minutes";
-           default "10";
-           description
-             "The timeout after which the transient state reporting
-              the computed path SHOULD be removed.";
-         }
-         leaf transaction-id {
-           type string;
-           description
-             "The transaction-id associated with this path computation
-              to be used for fast deletion of the transient states
-              associated with multiple path computations.
-
-              This transaction-id can be used to explicitly delete all
-              the transient states of all the computed paths associated
-              with the same transaction-id.
-
-              When one path associated with a transaction-id is setup,
-              the transient states of all the other computed paths
-              with the same transaction-id are automatically removed.
-
-              If not specified, the transient state is removed only
-              when the timer expires (when the timer is specified)
-              or not created at all (stateless path computation,
-              when the timer is not specified).";
-         }
-       }
-     } // grouping requested-state
-
-     grouping reported-state {
-       description
-         "This grouping defines the information, returned in the path
-          computation response, reporting the transient state related
-          to the computed path";
-       leaf tunnel-ref {
-         type te:tunnel-ref;
-         description
-           "
-            Reference to the tunnel that reports the transient state
-            of the computed path.
-
-            If no transient state is created, this attribute is
-            omitted.
-           ";
-       }
-       choice path-role {
-         description
-           "The transient state of the computed path can be reported
-            as a primary, primary-reverse, secondary or
-            a secondary-reverse path of a te-tunnel";
-         case primary {
-           leaf primary-path-ref {
-             type leafref {
-               path "/te:te/te:tunnels/"
-                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
-                  + "te:primary-paths/te:primary-path/"
-                  + "te:name";
-             }
-             must '../tunnel-ref' {
-               description
-                 "The primary-path name can only be reported
-                  if the tunnel name is also reported.";
-             }
-             description
-               "
-                Reference to the primary-path that reports
-                the transient state of the computed path.
-
-                If no transient state is created,
-                this attribute is omitted.
-               ";
-           }
-         } // case primary
-         case primary-reverse {
-           leaf primary-reverse-path-ref {
-             type leafref {
-               path "/te:te/te:tunnels/"
-                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
-                  + "te:primary-paths/te:primary-path/"
-                  + "te:name";
-             }
-             must '../tunnel-ref' {
-               description
-                 "The primary-reverse-path name can only be reported
-                  if the tunnel name is also reported.";
-             }
-             description
-               "
-                Reference to the primary-reverse-path that reports
-                the transient state of the computed path.
-
-                If no transient state is created,
-                this attribute is omitted.
-               ";
-           }
-         } // case primary-reverse
-         case secondary {
-           leaf secondary-path-ref {
-             type leafref {
-               path "/te:te/te:tunnels/"
-                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
-                  + "te:secondary-paths/te:secondary-path/"
-                  + "te:name";
-             }
-             must '../tunnel-ref' {
-               description
-                 "The secondary-path name can only be reported
-                  if the tunnel name is also reported.";
-             }
-             description
-               "
-                Reference to the secondary-path that reports
-                the transient state of the computed path.
-
-                If no transient state is created,
-                this attribute is omitted.
-               ";
-           }
-         } // case secondary
-         case secondary-reverse {
-           leaf secondary-reverse-path-ref {
-             type leafref {
-               path "/te:te/te:tunnels/"
-                  + "te:tunnel[te:name=current()/../tunnel-ref]/"
-                  + "te:secondary-reverse-paths/"
-                  + "te:secondary-reverse-path/te:name";
-             }
-             must '../tunnel-ref' {
-               description
-                 "The secondary-reverse-path name can only be reported
-                  if the tunnel name is also reported.";
-             }
-             description
-               "
-                Reference to the secondary-reverse-path that reports
-                the transient state of the computed path.
-
-                If no transient state is created,
-                this attribute is omitted.
-               ";
-           }
-         } // case secondary
-       } // choice path
-     } // grouping reported-state
-
-     grouping synchronization-constraints {
-       description
-         "Global constraints applicable to synchronized path
-          computation requests.";
-       container svec-constraints {
-         description
-           "global svec constraints";
-         list path-metric-bound {
-           key "metric-type";
-           description
-             "list of bound metrics";
-           leaf metric-type {
-             type identityref {
-               base te-types:svec-metric-type;
-             }
-             description
-               "SVEC metric type.";
-             reference
-               "RFC 5541: Encoding of Objective Functions in the Path
-                          Computation Element Communication Protocol
-                          (PCEP)";
-           }
-           leaf upper-bound {
-             type uint64;
-             description
-               "Upper bound on SVEC metric";
-           }
-         }
-       }
-       uses te-types:generic-path-srlgs;
-       container exclude-objects {
-         description
-           "Resources to be excluded";
-         list excludes {
-           description
-             "List of Explicit Route Objects to always exclude
-              from synchronized path computation";
-           uses te-types:explicit-route-hop;
-         }
-       }
-     } // grouping synchronization-constraints
-
-     grouping synchronization-optimization {
-       description
-         "Optimizations applicable to synchronized path
-          computation requests.";
-       container optimizations {
-         description
-           "The objective function container that includes attributes
-            to impose when computing a synchronized set of paths";
-         choice algorithm {
-           description
-             "Optimizations algorithm.";
-           case metric {
-             if-feature "te-types:path-optimization-metric";
-             list optimization-metric {
-               key "metric-type";
-               description
-                 "svec path metric type";
-               leaf metric-type {
-                 type identityref {
-                   base te-types:svec-metric-type;
-                 }
-                 description
-                   "TE path metric type usable for computing a set of
-                    synchronized requests";
-               }
-               leaf weight {
-                 type uint8;
-                 description
-                   "Metric normalization weight";
-               }
-             }
-           }
-           case objective-function {
-             if-feature "te-types:path-optimization-objective-function";
-             container objective-function {
-               description
-                 "The objective function container that includes
-                  attributes to impose when computing a TE path";
-               leaf objective-function-type {
-                 type identityref {
-                   base te-types:svec-objective-function-type;
-                 }
-                 description
-                   "Objective function entry";
-               }
-             }
-           }
-         }
-       }
-     } // grouping synchronization-optimization
-
-     grouping synchronization-info {
-       description
-         "Information for synchronized path computation requests.";
-       list synchronization {
-         description
-           "List of Synchronization VECtors.";
-         container svec {
-           description
-             "Synchronization VECtor";
-           leaf relaxable {
-             type boolean;
-             default "true";
-             description
-               "If this leaf is true, taking into account this svec is
-                OPTIONAL and the path computation process is
-                free to ignore svec content.
-                Otherwise, it MUST take into account this svec.";
-           }
-           uses te-types:generic-path-disjointness;
-           leaf-list request-id {
-             type uint32;
-             description
-               "This list reports the set of path computation
-                requests that are requested to be synchronized.";
-           }
-         }
-         uses synchronization-constraints;
-         uses synchronization-optimization;
-       }
-     } // grouping synchronization-info
-
-     /*
-      * Augment TE RPCs
-      */
-
-     augment "/te:tunnels-path-compute/te:input/te:path-compute-info" {
-       description
-         "Augments Path Computation RPC input";
-       list path-request {
-         key "request-id";
-         description
-           "The list of the requested paths to be computed";
-         leaf request-id {
-           type uint32;
-           mandatory true;
-           description
-             "Each path computation request is uniquely identified
-              within the RPC request by the request-id.";
-         }
-         leaf compute-priority {
-           if-feature "compute-priority";
-           type uint8;
-           default "0";
-           description
-             "The path computation request's priority (from 1 to 7)
-              which can be used to constraint the order by which the
-              path computation server processes the path computation
-              requests.
-
-              A higher numerical value of the priority field reflects a
-              higher priority.
-
-              It MUST be set to the default value (i.e., 0) when
-              unused.";
-           reference
-             "RFC 5440: Path Computation Element (PCE) Communication
-                        Protocol (PCEP), Section 7.4.1";
-         }
-         choice tunnel-attributes {
-           default "value";
-           description
-             "Whether the tunnel attributes are specified by value
-              within this path computation request or by reference.
-              The reference could be either to an existing te-tunnel
-              or to an entry in the tunnel-attributes list";
-           case reference {
-             container tunnel-reference {
-               description
-                 "Attributes for a requested path that belongs to
-                  either an exiting te-tunnel or to an entry in the
-                  tunnel-attributes list.";
-               choice tunnel-exist {
-                 mandatory true;
-                 description
-                   "Whether the tunnel reference is to an existing
-                    te-tunnel or to an entry in the tunnel-attributes
-                    list";
-                 case tunnel-ref {
-                   leaf tunnel-ref {
-                     type te:tunnel-ref;
-                     mandatory true;
-                     description
-                       "The referenced te-tunnel instance";
-                   }
-                 } // case tunnel-ref
-                 case tunnel-attributes-ref {
-                   leaf tunnel-attributes-ref {
-                     type leafref {
-                       path "/te:tunnels-path-compute/"
-                          + "te:path-compute-info/"
-                          + "te-pc:tunnel-attributes/te-pc:tunnel-name";
-                     }
-                     mandatory true;
-                     description
-                       "The referenced te-tunnel instance";
-                   }
-                 } // case tunnel-attributes-ref
-               } // choice tunnel-exist
-               leaf path-name {
-                 type string;
-                 description
-                   "TE path name.";
-               }
-               choice path-role {
-                 mandatory true;
-                 description
-                   "Whether this path is a primary, or a reverse
-                    primary, or a secondary, or a reverse secondary
-                    path.";
-                 case primary-path {
-                   container primary-path {
-                     presence "Indicates that the requested path
-                               is a primary path";
-                     description
-                       "TE primary path";
-                     uses te:path-forward-properties;
-                     uses te:k-requested-paths;
-                   } // container primary-path
-                 } // case primary-path
-                 case secondary-path {
-                   container secondary-path {
-                     description
-                       "TE secondary path";
-                     leaf secondary-reverse-path {
-                       type leafref {
-                         path "/te:tunnels-path-compute/"
-                            + "te:path-compute-info/"
-                            + "te-pc:path-request/te-pc:request-id";
-                       }
-                       description
-                         "A reference to the reverse secondary path
-                          when co-routed with the secondary path.";
-                     }
-                     leaf preference {
-                       type uint8 {
-                         range "1..255";
-                       }
-                       default "1";
-                       description
-                         "Specifies a preference for this path. The
-                          lower the number higher the preference.";
-                     }
-                     uses protection-restoration-properties;
-                     list primary-path-ref {
-                       min-elements 1;
-                       description
-                         "The list of primary paths that reference
-                          this path as a candidate secondary path";
-                       choice primary-path-exist {
-                         mandatory true;
-                         description
-                           "Whether the path reference is to an existing
-                            te-tunnel path or to another path request";
-                         case path-ref {
-                           leaf primary-path-ref {
-                             type leafref {
-                               path "/te:te/te:tunnels/te:tunnel"
-                                  + "[te:name=current()/../../../"
-                                  + "tunnel-ref]/te:primary-paths/"
-                                  + "te:primary-path/te:name";
-                             }
-                             must '../../../tunnel-ref' {
-                               description
-                                 "The primary-path can be referenced
-                                  if also the tunnel is referenced.";
-                             }
-                             mandatory true;
-                             description
-                               "The referenced primary path";
-                           }
-                         } // case path-ref
-                         case path-request-ref {
-                           leaf path-request-ref {
-                             type leafref {
-                               path "/te:tunnels-path-compute/"
-                                  + "te:path-compute-info/"
-                                  + "te-pc:path-request/"
-                                  + "te-pc:request-id";
-                             }
-                             mandatory true;
-                             description
-                               "The referenced primary path request";
-                           }
-                         } // case path-request-ref
-                       } // choice primary-path-exist
-                     } // list primary-path-ref
-                   } // container secondary-path
-                 } // case secondary-path
-                 case primary-reverse-path {
-                   container primary-reverse-path {
-                     description
-                       "TE primary reverse path";
-                     choice primary-path-exist {
-                       mandatory true;
-                       description
-                         "Whether the path reference to the primary
-                          paths for which this path is the reverse-path
-                          is to an existing te-tunnel path or to
-                          another path request.";
-                       case path-ref {
-                         leaf primary-path-ref {
-                           type leafref {
-                             path "/te:te/te:tunnels/te:tunnel[te:name"
-                                + "=current()/../../tunnel-ref]/"
-                                + "te:primary-paths/te:primary-path/"
-                                + "te:name";
-                           }
-                           must '../../tunnel-ref' {
-                             description
-                               "The primary-path can be referenced
-                                if also the tunnel is referenced.";
-                           }
-                           mandatory true;
-                           description
-                             "The referenced primary path";
-                         }
-                       } // case path-ref
-                       case path-request-ref {
-                         leaf path-request-ref {
-                           type leafref {
-                             path "/te:tunnels-path-compute/"
-                                + "te:path-compute-info/"
-                                + "te-pc:path-request/"
-                                + "te-pc:request-id";
-                           }
-                           mandatory true;
-                           description
-                             "The referenced primary path request";
-                         }
-                       } // case path-request-ref
-                     } // choice primary-path-exist
-                   } // container primary-reverse-path
-                 } // case primary-reverse-path
-                 case secondary-reverse-path {
-                   container secondary-reverse-path {
-                     description
-                       "TE secondary reverse path";
-                     // uses te:path-preference;
-                     leaf preference {
-                       type uint8 {
-                         range "1..255";
-                       }
-                       default "1";
-                       description
-                         "Specifies a preference for this path. The
-                          lower the number higher the preference.";
-                     }
-                     uses protection-restoration-properties;
-                     list primary-reverse-path {
-                       min-elements 1;
-                       description
-                         "The list of primary reverse paths that
-                          reference this path as a candidate
-                          secondary reverse path";
-                       choice primary-reverse-path-exist {
-                         mandatory true;
-                         description
-                           "Whether the path reference is to an existing
-                            te-tunnel path or to another path request";
-                         case path-ref {
-                           leaf primary-path-ref {
-                             type leafref {
-                               path "/te:te/te:tunnels/te:tunnel"
-                                  + "[te:name=current()/../../../"
-                                  + "tunnel-ref]/te:primary-paths/"
-                                  + "te:primary-path/te:name";
-                             }
-                             must '../../../tunnel-ref' {
-                               description
-                                 "The primary-path can be referenced
-                                  if also the tunnel is referenced.";
-                             }
-                             mandatory true;
-                             description
-                               "The referenced primary path";
-                           }
-                         } // case path-ref
-                         case path-request-ref {
-                           leaf path-request-ref {
-                             type leafref {
-                               path "/te:tunnels-path-compute/"
-                                  + "te:path-compute-info/"
-                                  + "te-pc:path-request/"
-                                  + "te-pc:request-id";
-                             }
-                             mandatory true;
-                             description
-                               "The referenced primary reverse path
-                                request";
-                           }
-                         } // case path-request-ref
-                       } // choice primary-reverse-path-exist
-                     } // list primary-reverse-path-ref
-                   } // container secondary-reverse-path
-                 } // case secondary-reverse-path
-               } // choice tunnel-path-role
-             }
-           } // case reference
-           case value {
-             leaf tunnel-name {
-               type string;
-               description
-                 "TE tunnel name.";
-             }
-             leaf path-name {
-               type string;
-               description
-                 "TE path name.";
-             }
-             choice path-role {
-               when 'not (./source) and not (./destination)' {
-                 description
-                   "When the tunnel attributes are specified by value
-                    within this path computation, it is assumed that the
-                    requested path will be the only path of a tunnel.
-
-                    If the requested path is a transit segment path
-                    (i.e., the source and destination containers are
-                    not present), it could be of any type. Otherwise it
-                    could only be a primary path.";
-               }
-               default "primary-path";
-               description
-                 "Indicates whether the requested path is a primary
-                  path, a secondary path, a reverse primary path or a
-                  reverse secondary path.";
-               case primary-path {
-                 description
-                   "The requested path is a primary path.";
-               }
-               container secondary-path {
-                 presence
-                   "Indicates that the requested path is a secondary
-                    path.";
-                 description
-                   "The name of the primary path which the requested
-                    secondary path belongs to.";
-                 leaf primary-path-name {
-                   type string;
-                   description
-                     "TE primary path name.";
-                 }
-               } // container secondary-path
-               container primary-reverse-path {
-                 presence
-                   "Indicates that the requested path is a primary
-                    reverse path.";
-                 description
-                   "The name of the primary path which the requested
-                    primary reverse path belongs to.";
-                 leaf primary-path-name {
-                   type string;
-                   description
-                     "TE primary path name.";
-                 }
-               } // container primary-reverse-path
-               container secondary-reverse-path {
-                 presence
-                   "Indicates that the requested path is a secondary
-                    reverse path.";
-                 description
-                   "The names of the primary path and of the primary
-                    reverse path which the requested secondary reverse
-                    path belongs to.";
-                 leaf primary-path-name {
-                   type string;
-                   description
-                     "TE primary path name.";
-                 }
-                 leaf primary-reverse-path-name {
-                   type string;
-                   description
-                     "TE primary reverse path name.";
-                 }
-               } // container primary-reverse-path
-             } // choice path-role
-             uses te:k-requested-paths;
-             uses te-types:encoding-and-switching-type;
-             uses te:tunnel-common-attributes;
-             uses te-types:te-topology-identifier;
-           } // case value
-         } // choice tunnel-attributes
-         uses te:path-compute-info;
-         uses requested-info;
-         uses requested-state;
-       }
-       list tunnel-attributes {
-         key "tunnel-name";
-         description
-           "Tunnel attributes common to multiple request paths";
-         leaf tunnel-name {
-           type string;
-           description
-             "TE tunnel name.";
-         }
-         uses te-types:encoding-and-switching-type;
-         uses te:tunnel-common-attributes;
-         uses te:tunnel-associations-properties;
-         uses protection-restoration-properties;
-         uses te-types:tunnel-constraints;
-         uses te:tunnel-hierarchy-properties {
-           augment "hierarchy/dependency-tunnels" {
-             description
-               "Augment with the list of dependency tunnel requests.";
-             list dependency-tunnel-attributes {
-               key "name";
-               description
-                 "A tunnel request entry that this tunnel request can
-                  potentially depend on.";
-               leaf name {
-                 type leafref {
-                   path "/te:tunnels-path-compute/"
-                      + "te:path-compute-info/te-pc:tunnel-attributes/"
-                      + "te-pc:tunnel-name";
-                 }
-                 description
-                   "Dependency tunnel request name.";
-               }
-               uses te-types:encoding-and-switching-type;
-             }
-           }
-         }
-       }
-       uses synchronization-info {
-         if-feature "svec";
-       }
-     } // path-compute rpc input
-
-     augment "/te:tunnels-path-compute/te:output/"
-           + "te:path-compute-result" {
-       description
-         "Augments Path Computation RPC output";
-       list response {
-         key "response-id";
-         config false;
-         description
-           "response";
-         leaf response-id {
-           type uint32;
-           description
-             "The response-id has the same value of the
-              corresponding request-id.";
-         }
-         uses te:path-computation-response;
-         uses reported-state;
-       }
-     } // path-compute rpc output
-
-     augment "/te:tunnels-actions/te:input/te:tunnel-info/"
-           + "te:filter-type" {
-       description
-         "Augment Tunnels Action RPC input filter types";
-       case path-compute-transactions {
-         when "derived-from-or-self(../te:action-info/te:action, "
-            + "'tunnel-action-path-compute-delete')";
-         description
-           "Path Delete RPC input";
-         leaf-list path-compute-transaction-id {
-           type string;
-           description
-             "The list of the transaction-id values of the
-              transient states to be deleted";
-         }
-       }
-     } // path-delete rpc input
-
-     augment "/te:tunnels-actions/te:output" {
-       description
-         "Augment Tunnels Action RPC output with path delete result";
-       container path-computed-delete-result {
-         description
-           "Path Delete RPC output";
-         leaf-list path-compute-transaction-id {
-           type string;
-           description
-             "The list of the transaction-id values of the
-              transient states that have been successfully deleted";
-         }
-       }
-     } // path-delete rpc output
-
-   }
-   <CODE ENDS>
-
-                 Figure 12: TE path computation YANG module
-
-7.  Security Considerations
-
-   This document describes use cases of requesting Path Computation
-   using YANG data models, which could be used at the ABNO Control
-   Interface [RFC7491] and/or between controllers in ACTN [RFC8453].  As
-   such, it does not introduce any new security considerations compared
-   to the ones related to YANG specification, ABNO specification and
-   ACTN Framework defined in [RFC7950], [RFC7491] and [RFC8453].
-
-   The YANG module defined in this document is designed to be accessed
-   via the NETCONF protocol [RFC6241] or RESTCONF protocol [RFC8040].
-   The lowest NETCONF layer is the secure transport layer, and the
-   mandatory-to-implement secure transport is Secure Shell (SSH)
-   [RFC6242].  The lowest RESTCONF layer is HTTPS, and the mandatory-to-
-   implement secure transport is TLS [RFC8446].
-
-   The Network Configuration Access Control Model (NACM) [RFC8341]
-   provides the means to restrict access for particular NETCONF or
-   RESTCONF users to a preconfigured subset of all available NETCONF or
-   RESTCONF protocol operations and content.
-
-   The YANG module defined in this document augments the "tunnels-path-
-   compute" and the "tunnel-actions" RPCs defined in
-   [I-D.ietf-teas-yang-te].  The security considerations provided in
-   [I-D.ietf-teas-yang-te] are also applicable to the YANG module
-   defined in this document.
-
-   The RPC defined in this document can also be used for Denial-of-
-   service (DoS) attacks.  The security considerations defined in
-   section 10.7.2 of [RFC5440] also applies to the use of this RPC.
-
-   The definition of the input shaping/policing mechanisms and of their
-   configuration is outside the scope of this document.
-
-   Some of the RPC operations defined in this YANG module may be
-   considered sensitive or vulnerable in some network environments.  It
-   is thus important to control access to these operations.  These are
-   the operations and their sensitivity/vulnerability:
-
-   "te-pc:response/computed-paths-properties": provides the same
-   information provided by the "te:computed-paths-properties" defined in
-   [I-D.ietf-teas-yang-te].  The security considerations provided in
-   [I-D.ietf-teas-yang-te] for the TE tunnel state apply also to this
-   subtree.
-
-   "te-pc:response/te-pc:tunnel-ref", "te-pc:response/te-pc:primary-
-   path-ref", "te-pc:response/te-pc:primary-reverse-path-ref", "te-
-   pc:response/te-pc:secondary-path-ref" and "te-pc:response/te-
-   pc:secondary-reverse-path-ref" provides a reference where the same
-   information provided in "te-pc:response/computed-paths-properties" is
-   temporarily stored with the operational datastore (see
-   Section 3.3.1).  Therefore access to this information does not
-   provide any additional security issue that the information provided
-   with "te-pc:response/computed-paths-properties".
-
-   "/te:tunnels-actions": the YANG model defined in this document
-   augments this action with a new action type that allows deleting the
-   transient states of computed paths (see Section 3.3.1).  A malicious
-   use of this action would have no impact on the paths carrying live
-   traffic but it would preclude the client from using the "transient
-   states" to request the set-up of exactly that path, if still
-   available.
-
-   The security considerations spelled out in the YANG specification
-   [RFC7950] apply for this document as well.
-
-8.  IANA Considerations
-
-   This document registers the following URIs in the "ns" subregistry
-   within the "IETF XML registry" [RFC3688].
-
-         URI: urn:ietf:params:xml:ns:yang:ietf-te-path-computation
-         Registrant Contact:  The IESG.
-         XML: N/A, the requested URI is an XML namespace.
-
-   This document registers a YANG module in the "YANG Module Names"
-   registry [RFC7950].
-
-         name:      ietf-te-path-computation
-         namespace: urn:ietf:params:xml:ns:yang:ietf-te-path-computation
-         prefix:    te-pc
-         reference: this document
-
-9.  References
-
-9.1.  Normative References
-
-   [I-D.ietf-teas-rfc8776-update]
-              Busi, I., Guo, A., Liu, X., Saad, T., and I. Bryskin,
-              "Common YANG Data Types for Traffic Engineering", Work in
-              Progress, Internet-Draft, draft-ietf-teas-rfc8776-update-
-              22, 18 February 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-teas-
-              rfc8776-update-22>.
-
-   [I-D.ietf-teas-yang-te]
-              Saad, T., Gandhi, R., Liu, X., Beeram, V. P., and I.
-              Bryskin, "A YANG Data Model for Traffic Engineering
-              Tunnels, Label Switched Paths, and Interfaces", Work in
-              Progress, Internet-Draft, draft-ietf-teas-yang-te-44, 26
-              March 2026, <https://datatracker.ietf.org/doc/html/draft-
-              ietf-teas-yang-te-44>.
-
-   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
-              Requirement Levels", BCP 14, RFC 2119,
-              DOI 10.17487/RFC2119, March 1997,
-              <https://www.rfc-editor.org/rfc/rfc2119>.
-
-   [RFC3688]  Mealling, M., "The IETF XML Registry", BCP 81, RFC 3688,
-              DOI 10.17487/RFC3688, January 2004,
-              <https://www.rfc-editor.org/rfc/rfc3688>.
-
-   [RFC5440]  Vasseur, JP., Ed. and JL. Le Roux, Ed., "Path Computation
-              Element (PCE) Communication Protocol (PCEP)", RFC 5440,
-              DOI 10.17487/RFC5440, March 2009,
-              <https://www.rfc-editor.org/rfc/rfc5440>.
-
-   [RFC5441]  Vasseur, JP., Ed., Zhang, R., Bitar, N., and JL. Le Roux,
-              "A Backward-Recursive PCE-Based Computation (BRPC)
-              Procedure to Compute Shortest Constrained Inter-Domain
-              Traffic Engineering Label Switched Paths", RFC 5441,
-              DOI 10.17487/RFC5441, April 2009,
-              <https://www.rfc-editor.org/rfc/rfc5441>.
-
-   [RFC5541]  Le Roux, JL., Vasseur, JP., and Y. Lee, "Encoding of
-              Objective Functions in the Path Computation Element
-              Communication Protocol (PCEP)", RFC 5541,
-              DOI 10.17487/RFC5541, June 2009,
-              <https://www.rfc-editor.org/rfc/rfc5541>.
-
-   [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
-              and A. Bierman, Ed., "Network Configuration Protocol
-              (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
-              <https://www.rfc-editor.org/rfc/rfc6241>.
-
-   [RFC6242]  Wasserman, M., "Using the NETCONF Protocol over Secure
-              Shell (SSH)", RFC 6242, DOI 10.17487/RFC6242, June 2011,
-              <https://www.rfc-editor.org/rfc/rfc6242>.
-
-   [RFC7926]  Farrel, A., Ed., Drake, J., Bitar, N., Swallow, G.,
-              Ceccarelli, D., and X. Zhang, "Problem Statement and
-              Architecture for Information Exchange between
-              Interconnected Traffic-Engineered Networks", BCP 206,
-              RFC 7926, DOI 10.17487/RFC7926, July 2016,
-              <https://www.rfc-editor.org/rfc/rfc7926>.
-
-   [RFC7950]  Bjorklund, M., Ed., "The YANG 1.1 Data Modeling Language",
-              RFC 7950, DOI 10.17487/RFC7950, August 2016,
-              <https://www.rfc-editor.org/rfc/rfc7950>.
-
-   [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
-              Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
-              <https://www.rfc-editor.org/rfc/rfc8040>.
-
-   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
-              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
-              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-
-   [RFC8340]  Bjorklund, M. and L. Berger, Ed., "YANG Tree Diagrams",
-              BCP 215, RFC 8340, DOI 10.17487/RFC8340, March 2018,
-              <https://www.rfc-editor.org/rfc/rfc8340>.
-
-   [RFC8341]  Bierman, A. and M. Bjorklund, "Network Configuration
-              Access Control Model", STD 91, RFC 8341,
-              DOI 10.17487/RFC8341, March 2018,
-              <https://www.rfc-editor.org/rfc/rfc8341>.
-
-   [RFC8446]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
-              Version 1.3", RFC 8446, DOI 10.17487/RFC8446, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8446>.
-
-   [RFC8795]  Liu, X., Bryskin, I., Beeram, V., Saad, T., Shah, H., and
-              O. Gonzalez de Dios, "YANG Data Model for Traffic
-              Engineering (TE) Topologies", RFC 8795,
-              DOI 10.17487/RFC8795, August 2020,
-              <https://www.rfc-editor.org/rfc/rfc8795>.
-
-9.2.  Informative References
-
-   [I-D.ietf-ccamp-otn-topo-yang]
-              Zheng, H., Busi, I., Liu, X., Belotti, S., and O. G. de
-              Dios, "A YANG Data Model for Optical Transport Network
-              Topology", Work in Progress, Internet-Draft, draft-ietf-
-              ccamp-otn-topo-yang-20, 7 November 2024,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-ccamp-
-              otn-topo-yang-20>.
-
-   [RFC4655]  Farrel, A., Vasseur, J.-P., and J. Ash, "A Path
-              Computation Element (PCE)-Based Architecture", RFC 4655,
-              DOI 10.17487/RFC4655, August 2006,
-              <https://www.rfc-editor.org/rfc/rfc4655>.
-
-   [RFC6805]  King, D., Ed. and A. Farrel, Ed., "The Application of the
-              Path Computation Element Architecture to the Determination
-              of a Sequence of Domains in MPLS and GMPLS", RFC 6805,
-              DOI 10.17487/RFC6805, November 2012,
-              <https://www.rfc-editor.org/rfc/rfc6805>.
-
-   [RFC7446]  Lee, Y., Ed., Bernstein, G., Ed., Li, D., and W. Imajuku,
-              "Routing and Wavelength Assignment Information Model for
-              Wavelength Switched Optical Networks", RFC 7446,
-              DOI 10.17487/RFC7446, February 2015,
-              <https://www.rfc-editor.org/rfc/rfc7446>.
-
-   [RFC7491]  King, D. and A. Farrel, "A PCE-Based Architecture for
-              Application-Based Network Operations", RFC 7491,
-              DOI 10.17487/RFC7491, March 2015,
-              <https://www.rfc-editor.org/rfc/rfc7491>.
-
-   [RFC8342]  Bjorklund, M., Schoenwaelder, J., Shafer, P., Watsen, K.,
-              and R. Wilton, "Network Management Datastore Architecture
-              (NMDA)", RFC 8342, DOI 10.17487/RFC8342, March 2018,
-              <https://www.rfc-editor.org/rfc/rfc8342>.
-
-   [RFC8453]  Ceccarelli, D., Ed. and Y. Lee, Ed., "Framework for
-              Abstraction and Control of TE Networks (ACTN)", RFC 8453,
-              DOI 10.17487/RFC8453, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8453>.
-
-   [RFC8454]  Lee, Y., Belotti, S., Dhody, D., Ceccarelli, D., and B.
-              Yoon, "Information Model for Abstraction and Control of TE
-              Networks (ACTN)", RFC 8454, DOI 10.17487/RFC8454,
-              September 2018, <https://www.rfc-editor.org/rfc/rfc8454>.
-
-Appendix A.  Examples
+Appendix B.  Examples
 
    This section contains examples of use of the model with RESTCONF
    [RFC8040] and JSON encoding.
@@ -3674,7 +3751,7 @@ Appendix A.  Examples
    tunnels configuration provided in Appendix A of
    [I-D.ietf-teas-yang-te].
 
-A.1.  Basic Path Computation
+B.1.  Basic Path Computation
 
    This example uses the path computation RPC defined in this document
    to request the computation of the path for the tunnel defined in
@@ -3705,7 +3782,7 @@ A.1.  Basic Path Computation
      }
    }
 
-A.2.  Path Computation with transient state
+B.2.  Path Computation with transient state
 
    This example uses the path computation RPC defined in this document
    to request the computation of the path for the tunnel defined in
@@ -3741,7 +3818,7 @@ A.2.  Path Computation with transient state
      }
    }
 
-A.3.  Path Computation with Global Path Constraint
+B.3.  Path Computation with Global Path Constraint
 
    This example uses the path computation RPC defined in this document
    to request the computation of the path for the tunnel defined in
@@ -3774,7 +3851,7 @@ A.3.  Path Computation with Global Path Constraint
      }
    }
 
-A.4.  Path Computation with Per-tunnel Path Constraint
+B.4.  Path Computation with Per-tunnel Path Constraint
 
    This example uses the path computation RPC defined in this document
    to request the computation of the path for the tunnel defined in
@@ -3812,10 +3889,10 @@ A.4.  Path Computation with Per-tunnel Path Constraint
      }
    }
 
-A.5.  Path Computation result
+B.5.  Path Computation result
 
    This example reports the output of the path computation RPC request
-   described in Appendix A.4.
+   described in Appendix B.4.
 
    HTTP/1.1 200 OK
    Host: example.com
@@ -3860,7 +3937,7 @@ A.5.  Path Computation result
      }
    }
 
-A.6.  Path Computation with Primary and Secondary Paths
+B.6.  Path Computation with Primary and Secondary Paths
 
    This section contains examples of use of the model to compute primary
    and secondary paths described in section 12.6 of
