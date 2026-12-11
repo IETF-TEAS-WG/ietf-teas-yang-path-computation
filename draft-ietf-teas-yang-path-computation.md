@@ -1730,9 +1730,9 @@ registry group.
    Reference:    RFC XXXX
 ~~~~
 
-# Security Considerations
+# Security Considerations {#security}
 
-This section is modeled after the template described in {{Section 3.7
+This section is modeled after the template described in {{Section 3.7.1
 of ?RFC9907}}.
 
 This document describes use cases of requesting Path Computation
@@ -1740,13 +1740,20 @@ using YANG data models, which could be used at the ABNO Control
 Interface {{?RFC7491}} and/or between controllers in ACTN {{?RFC8453}}. As
 such, it does not introduce any new security considerations compared
 to the ones related to YANG specification, ABNO specification and
-ACTN Framework defined in {{!RFC7950}}, {{?RFC7491}} and {{?RFC8453}}.
+ACTN Framework defined in {{?RFC7950}}, {{?RFC7491}} and {{?RFC8453}}.
 
-The "ietf-te-path-computation" YANG module defines a data model that is
-designed to be accessed via YANG-based management protocols, such as
-NETCONF {{?RFC6241}} and RESTCONF {{?RFC8040}}. These YANG-based management
-protocols (1) have to use a secure transport layer (e.g., SSH {{?RFC4252}}, TLS {{?RFC8446}},
-and QUIC {{?RFC9000}}) and (2) have to use mutual authentication.
+The "ietf-te-path-computation" YANG module defines a YANG data model that
+is designed to be accessed via YANG-based management protocols, such
+as the Network Configuration Protocol (NETCONF) {{?RFC6241}} and
+RESTCONF {{?RFC8040}}.  These YANG-based management protocols (1) have
+to use a secure transport layer (e.g., SSH {{?RFC4253}}, TLS
+{{?RFC9846}}, and QUIC {{?RFC9000}}) and (2) have to use mutual
+authentication (e.g., for SSH, the SSH Authentication Protocol
+{{?RFC4252}}).
+
+The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in {{!I-D.ietf-teas-yang-te}}.
+The security considerations provided in {{!I-D.ietf-teas-yang-te}} are also applicable to the YANG module
+defined in this document.
 
 The Network Configuration Access Control Model (NACM) {{!RFC8341}}
 provides the means to restrict access for particular NETCONF or
@@ -1760,7 +1767,7 @@ Specifically, the following operations have particular sensitivities/ vulnerabil
 - "/te:tunnels-path-compute/te:input/te:path-compute-info/te-pc:path-request"
 
 > This list requires the computation of one or more paths. This RPC can also be used for Denial-of-service (DoS) attacks.
-> The security considerations defined in section 10.7.2 of {{!RFC5440}} also applies to the use of this RPC.
+> The security considerations defined in {{Section 10.7 of ?RFC5440}} also apply to the use of this RPC.
 > The definition of the input shaping/policing mechanisms and of their configuration is outside the scope of this document.
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/computed-paths-properties"
@@ -1769,14 +1776,19 @@ Specifically, the following operations have particular sensitivities/ vulnerabil
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:tunnel-ref" and "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:path-role"
 
-> These data nodes provide a reference where the same information provided in "te-pc:response/computed-paths-properties" is temporarily stored within the operational datastore (see {{temp-state}}). Therefore access to this information does not provide any additional security issue that the information provided with "te-pc:response/computed-paths-properties".
+> These data nodes provide a reference where the same information provided in "te-pc:response/computed-paths-properties"
+is temporarily stored within the operational datastore (see {{temp-state}}).
+Therefore access to this information does not provide any additional security issues beyond those of the information provided with "te-pc:response/computed-paths-properties".
 
 - "/te:tunnels-actions/te:input/te:tunnel-info/te:filter-type/te-pc:path-compute-transactions"
 
-> This subtree is used to request the deletion of  the transient states of computed paths (see {{temp-state}}). A malicious use of this action would have no impact on the paths carrying live traffic but it would preclude the client from using the "transient states" to request the set-up of exactly that path, if still available.
+> This subtree is used to request the deletion of the transient states of computed paths (see {{temp-state}}). A malicious use of this action would have no impact on the paths carrying live traffic but it would preclude the client from using the "transient states" to request the set-up of exactly that path, if still available.
 
-The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnel-actions" RPCs defined in {{!I-D.ietf-teas-yang-te}}. The security considerations provided in {{!I-D.ietf-teas-yang-te}} are also applicable to the YANG module
-defined in this document.
+This YANG module uses groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments.
+Refer to the Security Considerations of
+{{!I-D.ietf-teas-rfc8776-update}} and
+{{!I-D.ietf-teas-yang-te}}
+for information as to which nodes may be considered sensitive or vulnerable in network environments.
 
 --- back
 
