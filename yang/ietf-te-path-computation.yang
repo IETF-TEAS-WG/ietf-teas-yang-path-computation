@@ -6,14 +6,13 @@ module ietf-te-path-computation {
   import ietf-te {
     prefix te;
     reference
-      "RFC YYYY: A YANG Data Model for Traffic Engineering Tunnels
-                 and Interfaces";
+      "RFC 10057: A YANG Data Model for Traffic Engineering Tunnels,
+                  Label Switched Paths, and Interfaces";
   }
   import ietf-te-types {
     prefix te-types;
     reference
-      "RFC ZZZZ: Updated Common YANG Data Types for Traffic
-                 Engineering";
+      "RFC 10056: Common YANG Data Types for Traffic Engineering";
   }
 
   organization
@@ -83,7 +82,7 @@ module ietf-te-path-computation {
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.";
 
-  revision 2026-12-11 {
+  revision 2026-12-12 {
     description
       "Initial revision.";
     reference
@@ -776,7 +775,7 @@ module ietf-te-path-computation {
               "TE path name.";
           }
           choice path-role {
-            when "not (./source) and not (./destination)" {
+            when 'not (./source) and not (./destination)' {
               description
                 "When the tunnel attributes are specified by value
                  within this path computation, it is assumed that the

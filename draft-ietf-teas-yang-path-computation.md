@@ -99,7 +99,7 @@ contributor:
 
 In certain scenarios — particularly within hierarchical Software-Defined Networking (SDN) environments—the topology information provided by a Traffic Engineering (TE) network provider may be insufficient for a client to perform end-to-end multi-domain path computation. In such cases, the client may need to delegate the computation of specific intra-domain paths to the TE provider, leveraging the resulting path segments to construct optimal multi-domain end-to-end paths.
 
-This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC YYYY. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection.
+This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC 10057. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection.
 
 Additionally, this document outlines several use cases in which such path computation requests are beneficial, particularly in environments where YANG-based management protocols—such as NETCONF or RESTCONF—are used for network automation and control.
 
@@ -156,9 +156,9 @@ to another PCE/controller or high level orchestrator.
 The tunnels that can be provided over the networks described with the
 topology models can be also set-up, deleted and modified via YANG-
 based protocols (e.g., NETCONF or RESTCONF) using the TE tunnel YANG
-data model {{!I-D.ietf-teas-yang-te}}.
+data model {{!RFC10057}}.
 
-This document defines a YANG data model {{!RFC7950}} that augments the RPC defined in {{!I-D.ietf-teas-yang-te}}. The use of this RPC is complementary to the configuration of a TE tunnel path in "compute-only" mode, as described in {{!I-D.ietf-teas-yang-te}}.
+This document defines a YANG data model {{!RFC7950}} that augments the RPC defined in {{!RFC10057}}. The use of this RPC is complementary to the configuration of a TE tunnel path in "compute-only" mode, as described in {{!RFC10057}}.
 
 The YANG data model definition does not make any assumption about
 whether the client or the server implement a "PCE"
@@ -184,9 +184,7 @@ summarizes all of the substitutions that are needed.
 Please apply the following replacements:
 
 - XXXX --> the assigned RFC number for this I-D
-- YYYY --> the assigned RFC number for {{!I-D.ietf-teas-yang-te}}
-- ZZZZ --> the assigned RFC number for {{!I-D.ietf-teas-rfc8776-update}}
-- 2026-12-11 --> the actual date of the publication of this document
+- 2026-12-12 --> the actual date of the publication of this document
 
 ## Terminology
 
@@ -230,11 +228,11 @@ In this document, names of data nodes and other data model objects
 are prefixed using the standard prefix associated with the
 corresponding YANG imported modules, as shown in {{tab-prefix}}.
 
-| Prefix        | YANG module              | Reference    |
-|---------------|--------------------------|--------------|
-| te-types      | ietf-te-types            | \[RFCZZZZ]   |
-| te            | ietf-te                  | \[RFCYYYY]   |
-| te-pc         | ietf-te-path-computation | RFC XXXX     |
+| Prefix        | YANG module              | Reference     |
+|---------------|--------------------------|---------------|
+| te-types      | ietf-te-types            | {{!RFC10056}} |
+| te            | ietf-te                  | {{!RFC10057}} |
+| te-pc         | ietf-te-path-computation | RFC XXXX      |
 {: #tab-prefix title="Prefixes and corresponding YANG modules"}
 
 ## Artwork folding
@@ -742,7 +740,7 @@ path computation.
 complements the TE topology YANG data model defined in {{!RFC8795}}.
 
 {{rpc-motivation}} describes the motivation for a YANG RPC which complements
-the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
+the TE tunnel YANG data model defined in {{!RFC10057}}.
 
 ## Motivation for a YANG Model {#yang-motivation}
 
@@ -751,7 +749,7 @@ the TE tunnel YANG data model defined in {{!I-D.ietf-teas-yang-te}}.
    The YANG data model for requesting path computation is closely
    aligned with the YANG data models that provide (abstract) TE topology
    information, i.e., {{!RFC8795}} as well as that are used to configure
-   and manage TE tunnels, i.e., {{!I-D.ietf-teas-yang-te}}.
+   and manage TE tunnels, i.e., {{!RFC10057}}.
 
    There are many benefits in aligning the data model used for path
    computation requests with the YANG data models used for TE topology
@@ -1178,9 +1176,9 @@ A-C-F (which is 80, in the worst case).
 
 ## Path Computation RPC {#rpc-motivation}
 
-   The TE tunnel YANG data model, defined in {{!I-D.ietf-teas-yang-te}}, can support
+   The TE tunnel YANG data model, defined in {{!RFC10057}}, can support
    the need to request path computation, as described in section 5.1.2
-   of {{!I-D.ietf-teas-yang-te}}.
+   of {{!RFC10057}}.
 
    This solution is stateful since the state of each created "compute-
    only" TE tunnel path needs to be maintained, in the YANG datastores
@@ -1411,7 +1409,7 @@ In summary, {{!RFC10057}} and this document provide three complementary YANG-bas
 # YANG data model for requesting Path Computation
 
    This document defines a YANG RPC to request path computation as an
-   "augmentation" of tunnel-rpc, defined in {{!I-D.ietf-teas-yang-te}}. This model
+   "augmentation" of tunnel-rpc, defined in {{!RFC10057}}. This model
    provides the RPC input attributes that are needed to request path
    computation and the RPC output attributes that are needed to report
    the computed paths.
@@ -1421,8 +1419,8 @@ In summary, {{!RFC10057}} and this document provide three complementary YANG-bas
 ~~~~
 {: artwork-name="overview.txt"}
 
-   This model extensively re-uses the grouping defined in {{!I-D.ietf-teas-yang-te}}
-   and {{!I-D.ietf-teas-rfc8776-update}} to ensure maximal syntax and semantics commonality.
+   This model extensively re-uses the grouping defined in {{!RFC10057}}
+   and {{!RFC10056}} to ensure maximal syntax and semantics commonality.
 
    This YANG data model allows one RPC to include multiple path
    requests, each path request being identified by a request-id.
@@ -1444,7 +1442,7 @@ In summary, {{!RFC10057}} and this document provide three complementary YANG-bas
 ~~~~
 {: artwork-name="synchronization.txt"}
 
-   The model, in addition to the metric types, defined in {{!I-D.ietf-teas-rfc8776-update}},
+   The model, in addition to the metric types, defined in {{!RFC10056}},
    which can be applied to each individual path request, supports also
    additional metric types, which apply to a set of synchronized
    requests, as referenced in {{!RFC5541}}. These additional metric types
@@ -1461,7 +1459,7 @@ in {{!RFC5541}}.
 
 - svec-metric-cumul-hop: cumulative Hop metric type, representing
 the cumulative version of the Hop metric type defined in
-{{!I-D.ietf-teas-rfc8776-update}}.
+{{!RFC10056}}.
 
 - svec-metric-aggregate-bandwidth-consumption: aggregate bandwidth
 consumption metric type, as defined in {{!RFC5541}}.
@@ -1598,7 +1596,7 @@ path request:
 
    They optionally can contain the name of the primary-path under which
    the requested path could be associated within the YANG tree structure
-   defined in {{!I-D.ietf-teas-yang-te}}, which could be useful when the server also
+   defined in {{!RFC10057}}, which could be useful when the server also
    creates a TE tunnel instance within the operational datastore to
    report the computed paths, as described in {{temp-state}}: in this
    case, the tunnel-name and the path names are also used as the
@@ -1681,14 +1679,14 @@ path request:
    requires that the primary-path exists or it is requested within the
    same RPC request. In the latter case, the path request for the
    primary-path should have an empty 'route-object-include-exclude' list,
-   as described in section 5.1.1 of {{!I-D.ietf-teas-yang-te}}, to indicate to the server that
+   as described in section 5.1.1 of {{!RFC10057}}, to indicate to the server that
    path computation is not requested and no path properties will
    therefore be returned in the RPC response.
 
 ## Multi-Layer Path Computation
 
    The model supports requesting multi-layer path computation following
-   the same approach based on dependency tunnels, as defined in {{!I-D.ietf-teas-yang-te}}.
+   the same approach based on dependency tunnels, as defined in {{!RFC10057}}.
 
    The tunnel-attributes of a given client-layer path request can
    reference server-layer TE tunnels which can already exist in the YANG
@@ -1700,7 +1698,7 @@ path request:
 ~~~~
 {: artwork-name="dependency-tunnels.txt"}
 
-   In a similar way as in {{!I-D.ietf-teas-yang-te}}, the server-layer tunnel
+   In a similar way as in {{!RFC10057}}, the server-layer tunnel
    attributes should provide the information of what would be the
    dynamic link in the client layer topology supported by that tunnel,
    if instantiated:
@@ -1722,7 +1720,7 @@ path request:
 {::include ./yang/ietf-te-path-computation.yang}
 ~~~~
 {: #fig-pc-yang title="TE path computation YANG module"
-sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-12-11.yang"}
+sourcecode-markers="true" sourcecode-name="ietf-te-path-computation@2026-12-12.yang"}
 
 # IANA Considerations
 
@@ -1768,8 +1766,8 @@ to use a secure transport layer (e.g., SSH {{?RFC4253}}, TLS
 authentication (e.g., for SSH, the SSH Authentication Protocol
 {{?RFC4252}}).
 
-The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in {{!I-D.ietf-teas-yang-te}}.
-The security considerations provided in {{!I-D.ietf-teas-yang-te}} are also applicable to the YANG module
+The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in {{!RFC10057}}.
+The security considerations provided in {{!RFC10057}} are also applicable to the YANG module
 defined in this document.
 
 The Network Configuration Access Control Model (NACM) {{!RFC8341}}
@@ -1789,7 +1787,7 @@ Specifically, the following operations have particular sensitivities/ vulnerabil
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/computed-paths-properties"
 
-> This subtree provides the same information provided by the "te:computed-paths-properties" defined in {{!I-D.ietf-teas-yang-te}}. The security considerations provided in {{!I-D.ietf-teas-yang-te}} for the TE tunnel state apply also to this subtree.
+> This subtree provides the same information provided by the "te:computed-paths-properties" defined in {{!RFC10057}}. The security considerations provided in {{!RFC10057}} for the TE tunnel state apply also to this subtree.
 
 - "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:tunnel-ref" and "/te:tunnels-path-compute/te:output/te:path-compute-result/te-pc:response/te-pc:path-role"
 
@@ -1803,8 +1801,8 @@ Therefore access to this information does not provide any additional security is
 
 This YANG module uses groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments.
 Refer to the Security Considerations of
-{{!I-D.ietf-teas-rfc8776-update}} and
-{{!I-D.ietf-teas-yang-te}}
+{{!RFC10056}} and
+{{!RFC10057}}
 for information as to which nodes may be considered sensitive or vulnerable in network environments.
 
 --- back
@@ -1824,11 +1822,11 @@ artwork-name="ietf-te-path-computation.tree"}
 This section contains examples of use of the model with RESTCONF
 {{!RFC8040}} and JSON encoding.
 
-These examples show how path computation can be requested for the tunnels configuration provided in Appendix A of {{!I-D.ietf-teas-yang-te}}.
+These examples show how path computation can be requested for the tunnels configuration provided in Appendix A of {{!RFC10057}}.
 
 ## Basic Path Computation {#basic-example}
 
-This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.1 of !I-D.ietf-teas-yang-te}}.
+This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.1 of !RFC10057}}.
 
 In this case, the TE Tunnel has only one primary path with no specific constraints.
 
@@ -1839,7 +1837,7 @@ In this case, the TE Tunnel has only one primary path with no specific constrain
 
 ## Path Computation with transient state {#transient-state-example}
 
-This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.1 of !I-D.ietf-teas-yang-te}} requesting some transient state to be reported within the operational datastore, as described {{temp-state}}.
+This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.1 of !RFC10057}} requesting some transient state to be reported within the operational datastore, as described {{temp-state}}.
 
 In this case, the TE Tunnel has only one primary path with no specific constraints.
 
@@ -1850,7 +1848,7 @@ In this case, the TE Tunnel has only one primary path with no specific constrain
 
 ## Path Computation with Global Path Constraint {#global-path-constraint-example}
 
-This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.3 of !I-D.ietf-teas-yang-te}}. The 'named path constraint' is created in section 12.2 of {{!I-D.ietf-teas-yang-te}} applies to this path computation request.
+This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.3 of !RFC10057}}. The 'named path constraint' is created in section 12.2 of {{!RFC10057}} applies to this path computation request.
 
 ~~~~ http-message
 {::include-fold ./restconf/global-path-constraint.http}
@@ -1859,7 +1857,7 @@ This example uses the path computation RPC defined in this document to request t
 
 ## Path Computation with Per-tunnel Path Constraint {#tunnel-path-constraint-example}
 
-This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.4 of !I-D.ietf-teas-yang-te}}, using a per tunnel path constraint.
+This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.4 of !RFC10057}}, using a per tunnel path constraint.
 
 ~~~~ http-message
 {::include-fold ./restconf/tunnel-path-constraint.http}
@@ -1877,7 +1875,7 @@ This example reports the output of the path computation RPC request described in
 
 ## Path Computation with Primary and Secondary Paths
 
-This section contains examples of use of the model to compute primary and secondary paths described in section 12.6 of {{!I-D.ietf-teas-yang-te}}.
+This section contains examples of use of the model to compute primary and secondary paths described in section 12.6 of {{!RFC10057}}.
 
 These examples consider the cases where:
 - primary and reverse paths are unidirectional and not co-routed (example-1);
@@ -1897,7 +1895,7 @@ participating in the initial discussions that have triggered this
 work and providing valuable insights.
 
 The authors would like to thank the authors of the TE tunnel YANG
-data model {{!I-D.ietf-teas-yang-te}}, in particular Igor Bryskin, Vishnu Pavan
+data model {{!RFC10057}}, in particular Igor Bryskin, Vishnu Pavan
 Beeram, Tarek Saad and Xufeng Liu, for their inputs to the
 discussions and support in having consistency between the Path
 Computation and TE tunnel YANG data models.
