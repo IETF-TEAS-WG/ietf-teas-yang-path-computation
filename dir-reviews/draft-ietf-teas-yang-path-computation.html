@@ -12,7 +12,7 @@
 <meta content="Yan Shi" name="author">
 <meta content="
        In certain scenarios — particularly within hierarchical Software-Defined Networking (SDN) environments—the topology information provided by a Traffic Engineering (TE) network provider may be insufficient for a client to perform end-to-end multi-domain path computation. In such cases, the client may need to delegate the computation of specific intra-domain paths to the TE provider, leveraging the resulting path segments to construct optimal multi-domain end-to-end paths. 
-       This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC YYYY. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection. 
+       This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC 10057. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection. 
        Additionally, this document outlines several use cases in which such path computation requests are beneficial, particularly in environments where YANG-based management protocols—such as NETCONF or RESTCONF—are used for network automation and control. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -1103,7 +1103,7 @@ svg {
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">In certain scenarios — particularly within hierarchical Software-Defined Networking (SDN) environments—the topology information provided by a Traffic Engineering (TE) network provider may be insufficient for a client to perform end-to-end multi-domain path computation. In such cases, the client may need to delegate the computation of specific intra-domain paths to the TE provider, leveraging the resulting path segments to construct optimal multi-domain end-to-end paths.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
-<p id="section-abstract-2">This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC YYYY. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document defines a mechanism to enable path computation requests by augmenting the Remote Procedure Calls (RPCs) specified in RFC 10057. The augmented RPCs support path computation on demand, allowing clients to request intra-domain TE path computations from the provider while maintaining control over inter-domain path selection.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 <p id="section-abstract-3">Additionally, this document outlines several use cases in which such path computation requests are beneficial, particularly in environments where YANG-based management protocols—such as NETCONF or RESTCONF—are used for network automation and control.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
@@ -1394,8 +1394,8 @@ to another PCE/controller or high level orchestrator.<a href="#section-1-6" clas
 <p id="section-1-7">The tunnels that can be provided over the networks described with the
 topology models can be also set-up, deleted and modified via YANG-
 based protocols (e.g., NETCONF or RESTCONF) using the TE tunnel YANG
-data model <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-1-7" class="pilcrow">¶</a></p>
-<p id="section-1-8">This document defines a YANG data model <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span> that augments the RPC defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>. The use of this RPC is complementary to the configuration of a TE tunnel path in "compute-only" mode, as described in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-1-8" class="pilcrow">¶</a></p>
+data model <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">This document defines a YANG data model <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span> that augments the RPC defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>. The use of this RPC is complementary to the configuration of a TE tunnel path in "compute-only" mode, as described in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">The YANG data model definition does not make any assumption about
 whether the client or the server implement a "PCE"
 functionality, as defined in <span>[<a href="#RFC4655" class="cite xref">RFC4655</a>]</span>, and the Path Computation
@@ -1425,13 +1425,7 @@ summarizes all of the substitutions that are needed.<a href="#section-1.1-2" cla
             <p id="section-1.1-4.1.1">XXXX --&gt; the assigned RFC number for this I-D<a href="#section-1.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-4.2">
-            <p id="section-1.1-4.2.1">YYYY --&gt; the assigned RFC number for <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span><a href="#section-1.1-4.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-1.1-4.3">
-            <p id="section-1.1-4.3.1">ZZZZ --&gt; the assigned RFC number for <span>[<a href="#I-D.ietf-teas-rfc8776-update" class="cite xref">I-D.ietf-teas-rfc8776-update</a>]</span><a href="#section-1.1-4.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-1.1-4.4">
-            <p id="section-1.1-4.4.1">2026-12-11 --&gt; the actual date of the publication of this document<a href="#section-1.1-4.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-4.2.1">2026-12-12 --&gt; the actual date of the publication of this document<a href="#section-1.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1513,12 +1507,16 @@ corresponding YANG imported modules, as shown in <a href="#tab-prefix" class="au
             <tr>
               <td class="text-left" rowspan="1" colspan="1">te-types</td>
               <td class="text-left" rowspan="1" colspan="1">ietf-te-types</td>
-              <td class="text-left" rowspan="1" colspan="1">[RFCZZZZ]</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC10056" class="cite xref">RFC10056</a>]</span>
+</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">te</td>
               <td class="text-left" rowspan="1" colspan="1">ietf-te</td>
-              <td class="text-left" rowspan="1" colspan="1">[RFCYYYY]</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>
+</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">te-pc</td>
@@ -2085,7 +2083,7 @@ path computation.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3"><a href="#topo-interaction" class="auto internal xref">Section 3.2</a> describes the motivation for a YANG data model which
 complements the TE topology YANG data model defined in <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span>.<a href="#section-3-3" class="pilcrow">¶</a></p>
 <p id="section-3-4"><a href="#rpc-motivation" class="auto internal xref">Section 3.3</a> describes the motivation for a YANG RPC which complements
-the TE tunnel YANG data model defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-3-4" class="pilcrow">¶</a></p>
+the TE tunnel YANG data model defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-3-4" class="pilcrow">¶</a></p>
 <div id="yang-motivation">
 <section id="section-3.1">
         <h3 id="name-motivation-for-a-yang-model">
@@ -2099,7 +2097,7 @@ the TE tunnel YANG data model defined in <span>[<a href="#I-D.ietf-teas-yang-te"
 <p id="section-3.1.1-1">The YANG data model for requesting path computation is closely
    aligned with the YANG data models that provide (abstract) TE topology
    information, i.e., <span>[<a href="#RFC8795" class="cite xref">RFC8795</a>]</span> as well as that are used to configure
-   and manage TE tunnels, i.e., <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
+   and manage TE tunnels, i.e., <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-3.1.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1.1-2">There are many benefits in aligning the data model used for path
    computation requests with the YANG data models used for TE topology
    information and for TE tunnels configuration and management:<a href="#section-3.1.1-2" class="pilcrow">¶</a></p>
@@ -2587,9 +2585,9 @@ The Multi-Domain Controller can therefore request path computation
         <h3 id="name-path-computation-rpc">
 <a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-path-computation-rpc" class="section-name selfRef">Path Computation RPC</a>
         </h3>
-<p id="section-3.3-1">The TE tunnel YANG data model, defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, can support
+<p id="section-3.3-1">The TE tunnel YANG data model, defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, can support
    the need to request path computation, as described in section 5.1.2
-   of <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+   of <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <p id="section-3.3-2">This solution is stateful since the state of each created "compute-
    only" TE tunnel path needs to be maintained, in the YANG datastores
    (at least in the running datastore and operational datastore), and
@@ -2853,7 +2851,7 @@ This approach is complementary and not alternative to the timer which
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-yang-data-model-for-request" class="section-name selfRef">YANG data model for requesting Path Computation</a>
       </h2>
 <p id="section-5-1">This document defines a YANG RPC to request path computation as an
-   "augmentation" of tunnel-rpc, defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>. This model
+   "augmentation" of tunnel-rpc, defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>. This model
    provides the RPC input attributes that are needed to request path
    computation and the RPC output attributes that are needed to report
    the computed paths.<a href="#section-5-1" class="pilcrow">¶</a></p>
@@ -2871,8 +2869,8 @@ This approach is complementary and not alternative to the timer which
        |     ...
 </pre><a href="#section-5-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5-3">This model extensively re-uses the grouping defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>
-   and <span>[<a href="#I-D.ietf-teas-rfc8776-update" class="cite xref">I-D.ietf-teas-rfc8776-update</a>]</span> to ensure maximal syntax and semantics commonality.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-3">This model extensively re-uses the grouping defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>
+   and <span>[<a href="#RFC10056" class="cite xref">RFC10056</a>]</span> to ensure maximal syntax and semantics commonality.<a href="#section-5-3" class="pilcrow">¶</a></p>
 <p id="section-5-4">This YANG data model allows one RPC to include multiple path
    requests, each path request being identified by a request-id.
    Therefore, one RPC can return multiple responses, one for each path
@@ -2949,7 +2947,7 @@ This approach is complementary and not alternative to the timer which
                    +-- objective-function-type?   identityref
 </pre><a href="#section-5.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5.1-3">The model, in addition to the metric types, defined in <span>[<a href="#I-D.ietf-teas-rfc8776-update" class="cite xref">I-D.ietf-teas-rfc8776-update</a>]</span>,
+<p id="section-5.1-3">The model, in addition to the metric types, defined in <span>[<a href="#RFC10056" class="cite xref">RFC10056</a>]</span>,
    which can be applied to each individual path request, supports also
    additional metric types, which apply to a set of synchronized
    requests, as referenced in <span>[<a href="#RFC5541" class="cite xref">RFC5541</a>]</span>. These additional metric types
@@ -2970,7 +2968,7 @@ in <span>[<a href="#RFC5541" class="cite xref">RFC5541</a>]</span>.<a href="#sec
           <li class="normal" id="section-5.1-4.4">
             <p id="section-5.1-4.4.1">svec-metric-cumul-hop: cumulative Hop metric type, representing
 the cumulative version of the Hop metric type defined in
-<span>[<a href="#I-D.ietf-teas-rfc8776-update" class="cite xref">I-D.ietf-teas-rfc8776-update</a>]</span>.<a href="#section-5.1-4.4.1" class="pilcrow">¶</a></p>
+<span>[<a href="#RFC10056" class="cite xref">RFC10056</a>]</span>.<a href="#section-5.1-4.4.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.1-4.5">
             <p id="section-5.1-4.5.1">svec-metric-aggregate-bandwidth-consumption: aggregate bandwidth
@@ -3219,7 +3217,7 @@ path request:<a href="#section-5.3-6.4.1" class="pilcrow">¶</a></p>
    path: by default, the path is assumed to be a primary path.<a href="#section-5.3.1-6" class="pilcrow">¶</a></p>
 <p id="section-5.3.1-7">They optionally can contain the name of the primary-path under which
    the requested path could be associated within the YANG tree structure
-   defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, which could be useful when the server also
+   defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, which could be useful when the server also
    creates a TE tunnel instance within the operational datastore to
    report the computed paths, as described in <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>: in this
    case, the tunnel-name and the path names are also used as the
@@ -3327,7 +3325,7 @@ path request:<a href="#section-5.3-6.4.1" class="pilcrow">¶</a></p>
    requires that the primary-path exists or it is requested within the
    same RPC request. In the latter case, the path request for the
    primary-path should have an empty 'route-object-include-exclude' list,
-   as described in section 5.1.1 of <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, to indicate to the server that
+   as described in section 5.1.1 of <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, to indicate to the server that
    path computation is not requested and no path properties will
    therefore be returned in the RPC response.<a href="#section-5.3.2-16" class="pilcrow">¶</a></p>
 </section>
@@ -3340,7 +3338,7 @@ path request:<a href="#section-5.3-6.4.1" class="pilcrow">¶</a></p>
 <a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-multi-layer-path-computatio" class="section-name selfRef">Multi-Layer Path Computation</a>
         </h3>
 <p id="section-5.4-1">The model supports requesting multi-layer path computation following
-   the same approach based on dependency tunnels, as defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+   the same approach based on dependency tunnels, as defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
 <p id="section-5.4-2">The tunnel-attributes of a given client-layer path request can
    reference server-layer TE tunnels which can already exist in the YANG
    datastore or be specified in the tunnel-attributes list, within the
@@ -3358,7 +3356,7 @@ path request:<a href="#section-5.3-6.4.1" class="pilcrow">¶</a></p>
     |     |     +-- switching-type?   identityref
 </pre><a href="#section-5.4-3" class="pilcrow">¶</a>
 </div>
-<p id="section-5.4-4">In a similar way as in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, the server-layer tunnel
+<p id="section-5.4-4">In a similar way as in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, the server-layer tunnel
    attributes should provide the information of what would be the
    dynamic link in the client layer topology supported by that tunnel,
    if instantiated:<a href="#section-5.4-4" class="pilcrow">¶</a></p>
@@ -3399,7 +3397,7 @@ path request:<a href="#section-5.3-6.4.1" class="pilcrow">¶</a></p>
 <span id="name-te-path-computation-yang-mo"></span><div id="fig-pc-yang">
 <figure id="figure-11">
         <div class="breakable lang-yang sourcecode" id="section-6-1.1">
-<pre>&lt;CODE BEGINS&gt; file "ietf-te-path-computation@2026-12-11.yang"
+<pre>&lt;CODE BEGINS&gt; file "ietf-te-path-computation@2026-12-12.yang"
 
 module ietf-te-path-computation {
   yang-version 1.1;
@@ -3409,14 +3407,13 @@ module ietf-te-path-computation {
   import ietf-te {
     prefix te;
     reference
-      "RFC YYYY: A YANG Data Model for Traffic Engineering Tunnels
-                 and Interfaces";
+      "RFC 10057: A YANG Data Model for Traffic Engineering Tunnels,
+                  Label Switched Paths, and Interfaces";
   }
   import ietf-te-types {
     prefix te-types;
     reference
-      "RFC ZZZZ: Updated Common YANG Data Types for Traffic
-                 Engineering";
+      "RFC 10056: Common YANG Data Types for Traffic Engineering";
   }
 
   organization
@@ -3486,7 +3483,7 @@ module ietf-te-path-computation {
      This version of this YANG module is part of RFC XXXX; see
      the RFC itself for full legal notices.";
 
-  revision 2026-12-11 {
+  revision 2026-12-12 {
     description
       "Initial revision.";
     reference
@@ -4179,7 +4176,7 @@ module ietf-te-path-computation {
               "TE path name.";
           }
           choice path-role {
-            when "not (./source) and not (./destination)" {
+            when 'not (./source) and not (./destination)' {
               description
                 "When the tunnel attributes are specified by value
                  within this path computation, it is assumed that the
@@ -4417,8 +4414,8 @@ to use a secure transport layer (e.g., SSH <span>[<a href="#RFC4253" class="cite
 <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>, and QUIC <span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>) and (2) have to use mutual
 authentication (e.g., for SSH, the SSH Authentication Protocol
 <span>[<a href="#RFC4252" class="cite xref">RFC4252</a>]</span>).<a href="#section-8-3" class="pilcrow">¶</a></p>
-<p id="section-8-4">The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.
-The security considerations provided in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span> are also applicable to the YANG module
+<p id="section-8-4">The YANG module defined in this document augments the "tunnels-path-compute" and the "tunnels-actions" RPCs defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.
+The security considerations provided in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> are also applicable to the YANG module
 defined in this document.<a href="#section-8-4" class="pilcrow">¶</a></p>
 <p id="section-8-5">The Network Configuration Access Control Model (NACM) <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>
 provides the means to restrict access for particular NETCONF or
@@ -4445,7 +4442,7 @@ The definition of the input shaping/policing mechanisms and of their configurati
       </ul>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-8-11.1">
-          <p id="section-8-11.1.1">This subtree provides the same information provided by the "te:computed-paths-properties" defined in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>. The security considerations provided in <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span> for the TE tunnel state apply also to this subtree.<a href="#section-8-11.1.1" class="pilcrow">¶</a></p>
+          <p id="section-8-11.1.1">This subtree provides the same information provided by the "te:computed-paths-properties" defined in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>. The security considerations provided in <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> for the TE tunnel state apply also to this subtree.<a href="#section-8-11.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <ul class="normal">
@@ -4472,8 +4469,8 @@ Therefore access to this information does not provide any additional security is
       </ul>
 <p id="section-8-16">This YANG module uses groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments.
 Refer to the Security Considerations of
-<span>[<a href="#I-D.ietf-teas-rfc8776-update" class="cite xref">I-D.ietf-teas-rfc8776-update</a>]</span> and
-<span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>
+<span>[<a href="#RFC10056" class="cite xref">RFC10056</a>]</span> and
+<span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>
 for information as to which nodes may be considered sensitive or vulnerable in network environments.<a href="#section-8-16" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -4488,14 +4485,6 @@ for information as to which nodes may be considered sensitive or vulnerable in n
 <a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.ietf-teas-rfc8776-update">[I-D.ietf-teas-rfc8776-update]</dt>
-        <dd>
-<span class="refAuthor">Busi, I.</span>, <span class="refAuthor">Guo, A.</span>, <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Saad, T.</span>, and <span class="refAuthor">I. Bryskin</span>, <span class="refTitle">"Common YANG Data Types for Traffic Engineering"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-rfc8776-update-24</span>, <time datetime="2026-06-12" class="refDate">12 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-rfc8776-update-24">https://datatracker.ietf.org/doc/html/draft-ietf-teas-rfc8776-update-24</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-teas-yang-te">[I-D.ietf-teas-yang-te]</dt>
-        <dd>
-<span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Gandhi, R.</span>, <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Beeram, V. P.</span>, and <span class="refAuthor">I. Bryskin</span>, <span class="refTitle">"A YANG Data Model for Traffic Engineering Tunnels, Label Switched Paths, and Interfaces"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-yang-te-44</span>, <time datetime="2026-03-26" class="refDate">26 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44">https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -4543,6 +4532,10 @@ for information as to which nodes may be considered sensitive or vulnerable in n
 <dt id="RFC8795">[RFC8795]</dt>
         <dd>
 <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Bryskin, I.</span>, <span class="refAuthor">Beeram, V.</span>, <span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Shah, H.</span>, and <span class="refAuthor">O. Gonzalez de Dios</span>, <span class="refTitle">"YANG Data Model for Traffic Engineering (TE) Topologies"</span>, <span class="seriesInfo">RFC 8795</span>, <span class="seriesInfo">DOI 10.17487/RFC8795</span>, <time datetime="2020-08" class="refDate">August 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8795">https://www.rfc-editor.org/rfc/rfc8795</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10056">[RFC10056]</dt>
+        <dd>
+<span class="refAuthor">Busi, I.</span>, <span class="refAuthor">Guo, A.</span>, <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Saad, T.</span>, and <span class="refAuthor">I. Bryskin</span>, <span class="refTitle">"Common YANG Data Types for Traffic Engineering"</span>, <span class="seriesInfo">RFC 10056</span>, <span class="seriesInfo">DOI 10.17487/RFC10056</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10056">https://www.rfc-editor.org/rfc/rfc10056</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC10057">[RFC10057]</dt>
       <dd>
@@ -5224,13 +5217,13 @@ module: ietf-te-path-computation
       </h2>
 <p id="appendix-B-1">This section contains examples of use of the model with RESTCONF
 <span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span> and JSON encoding.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
-<p id="appendix-B-2">These examples show how path computation can be requested for the tunnels configuration provided in Appendix A of <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">These examples show how path computation can be requested for the tunnels configuration provided in Appendix A of <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 <div id="basic-example">
 <section id="appendix-B.1">
         <h3 id="name-basic-path-computation">
 <a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-basic-path-computation" class="section-name selfRef">Basic Path Computation</a>
         </h3>
-<p id="appendix-B.1-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44#section-12.1" class="relref">Section 12.1</a> of [<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://rfc-editor.org/rfc/rfc10057#section-12.1" class="relref">Section 12.1</a> of [<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
 <p id="appendix-B.1-2">In this case, the TE Tunnel has only one primary path with no specific constraints.<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
 <div class="lang-http-message sourcecode" id="appendix-B.1-3">
 <pre>
@@ -5268,7 +5261,7 @@ Content-Type: application/yang-data+json
         <h3 id="name-path-computation-with-trans">
 <a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-path-computation-with-trans" class="section-name selfRef">Path Computation with transient state</a>
         </h3>
-<p id="appendix-B.2-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44#section-12.1" class="relref">Section 12.1</a> of [<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span> requesting some transient state to be reported within the operational datastore, as described <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>.<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://rfc-editor.org/rfc/rfc10057#section-12.1" class="relref">Section 12.1</a> of [<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> requesting some transient state to be reported within the operational datastore, as described <a href="#temp-state" class="auto internal xref">Section 3.3.1</a>.<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
 <p id="appendix-B.2-2">In this case, the TE Tunnel has only one primary path with no specific constraints.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
 <div class="lang-http-message sourcecode" id="appendix-B.2-3">
 <pre>
@@ -5309,7 +5302,7 @@ Content-Type: application/yang-data+json
         <h3 id="name-path-computation-with-globa">
 <a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-path-computation-with-globa" class="section-name selfRef">Path Computation with Global Path Constraint</a>
         </h3>
-<p id="appendix-B.3-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44#section-12.3" class="relref">Section 12.3</a> of [<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>. The 'named path constraint' is created in section 12.2 of <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span> applies to this path computation request.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://rfc-editor.org/rfc/rfc10057#section-12.3" class="relref">Section 12.3</a> of [<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>. The 'named path constraint' is created in section 12.2 of <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span> applies to this path computation request.<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
 <div class="lang-http-message sourcecode" id="appendix-B.3-2">
 <pre>
 POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
@@ -5349,7 +5342,7 @@ Content-Type: application/yang-data+json
         <h3 id="name-path-computation-with-per-t">
 <a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-path-computation-with-per-t" class="section-name selfRef">Path Computation with Per-tunnel Path Constraint</a>
         </h3>
-<p id="appendix-B.4-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-te-44#section-12.4" class="relref">Section 12.4</a> of [<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, using a per tunnel path constraint.<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.4-1">This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in <span><a href="https://rfc-editor.org/rfc/rfc10057#section-12.4" class="relref">Section 12.4</a> of [<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, using a per tunnel path constraint.<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
 <div class="lang-http-message sourcecode" id="appendix-B.4-2">
 <pre>
 POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
@@ -5449,7 +5442,7 @@ Content-Type: application/yang-data+json
         <h3 id="name-path-computation-with-prima">
 <a href="#appendix-B.6" class="section-number selfRef">B.6. </a><a href="#name-path-computation-with-prima" class="section-name selfRef">Path Computation with Primary and Secondary Paths</a>
         </h3>
-<p id="appendix-B.6-1">This section contains examples of use of the model to compute primary and secondary paths described in section 12.6 of <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>.<a href="#appendix-B.6-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.6-1">This section contains examples of use of the model to compute primary and secondary paths described in section 12.6 of <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>.<a href="#appendix-B.6-1" class="pilcrow">¶</a></p>
 <p id="appendix-B.6-2">These examples consider the cases where:
 - primary and reverse paths are unidirectional and not co-routed (example-1);
 - primary and reverse paths are bidirectional (example-3);
@@ -5912,7 +5905,7 @@ Content-Type: application/yang-data+json
 participating in the initial discussions that have triggered this
 work and providing valuable insights.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <p id="appendix-C-2">The authors would like to thank the authors of the TE tunnel YANG
-data model <span>[<a href="#I-D.ietf-teas-yang-te" class="cite xref">I-D.ietf-teas-yang-te</a>]</span>, in particular Igor Bryskin, Vishnu Pavan
+data model <span>[<a href="#RFC10057" class="cite xref">RFC10057</a>]</span>, in particular Igor Bryskin, Vishnu Pavan
 Beeram, Tarek Saad and Xufeng Liu, for their inputs to the
 discussions and support in having consistency between the Path
 Computation and TE tunnel YANG data models.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
