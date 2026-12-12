@@ -1,5 +1,5 @@
 {
-  "ietf-te:input": {
+  "ietf-te:tunnels-path-compute": {
     "path-compute-info": {
       "ietf-te-path-computation:path-request": [
         {
@@ -9,7 +9,7 @@
             "path-name": "primary-1 (fwd)",
             "primary-path": {}
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -27,10 +27,10 @@
             "tunnel-attributes-ref": "example-1",
             "path-name": "primary-2 (rev)",
             "primary-reverse-path": {
-              "primary-path-request-ref": 1
+              "path-request-ref": 1
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -48,14 +48,14 @@
             "tunnel-attributes-ref": "example-1",
             "path-name": "secondary-1 (fwd)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
                   "path-request-ref": 1
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -79,14 +79,14 @@
             "tunnel-attributes-ref": "example-1",
             "path-name": "secondary-2 (fwd)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
                   "path-request-ref": 1
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -117,7 +117,7 @@
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -148,7 +148,7 @@
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -179,7 +179,7 @@
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -204,7 +204,7 @@
             "path-name": "primary-1 (bidir)",
             "primary-path": {}
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -222,14 +222,14 @@
             "tunnel-attributes-ref": "example-3",
             "path-name": "secondary-1 (bidir)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
                   "path-request-ref": 8
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -253,14 +253,14 @@
             "tunnel-attributes-ref": "example-3",
             "path-name": "secondary-2 (bidir)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
                   "path-request-ref": 8
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -284,10 +284,10 @@
             "tunnel-attributes-ref": "example-4",
             "path-name": "primary-1 (fwd)",
             "primary-path": {
-              "co-routed": [null]
+              "co-routed": true
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -305,7 +305,7 @@
             "tunnel-attributes-ref": "example-4",
             "path-name": "primary-2 (rev)",
             "primary-reverse-path": {
-              "primary-path-request-ref": 11
+              "path-request-ref": 11
             }
           }
         },
@@ -315,15 +315,14 @@
             "tunnel-attributes-ref": "example-4",
             "path-name": "secondary-1 (fwd)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
-                  "co-routed": [null],
                   "path-request-ref": 11
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -347,15 +346,14 @@
             "tunnel-attributes-ref": "example-4",
             "path-name": "secondary-2 (fwd)",
             "secondary-path": {
-              "primary-path": [
+              "primary-path-ref": [
                 {
-                  "co-routed": [null],
                   "path-request-ref": 11
                 }
               ]
             }
           },
-          "explicit-route-objects-always": {
+          "explicit-route-objects": {
             "route-object-include-exclude": [
               {
                 "index": 1,
@@ -402,24 +400,36 @@
           }
         }
       ],
-      "ietf-te-path-computation:tunnel-attributes": [
+      "ietf-te-path-computation:tunnel-attributes-set": [
         {
           "tunnel-name": "example-1",
-          "source": "192.0.2.1",
-          "destination": "192.0.2.5",
-          "bidirectional": "false"
+          "source": {
+            "te-node-id": "192.0.2.1"
+          },
+          "destination": {
+            "te-node-id": "192.0.2.5"
+          },
+          "bidirectional": false
         },
         {
           "tunnel-name": "example-3",
-          "source": "192.0.2.1",
-          "destination": "192.0.2.5",
-          "bidirectional": "true"
+          "source": {
+            "te-node-id": "192.0.2.1"
+          },
+          "destination": {
+            "te-node-id": "192.0.2.5"
+          },
+          "bidirectional": true
         },
         {
           "tunnel-name": "example-4",
-          "source": "192.0.2.1",
-          "destination": "192.0.2.5",
-          "bidirectional": "false"
+          "source": {
+            "te-node-id": "192.0.2.1"
+          },
+          "destination": {
+            "te-node-id": "192.0.2.5"
+          },
+          "bidirectional": false
         }
       ]
     }

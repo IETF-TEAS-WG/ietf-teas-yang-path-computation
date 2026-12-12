@@ -1832,16 +1832,10 @@ This example uses the path computation RPC defined in this document to request t
 
 In this case, the TE Tunnel has only one primary path with no specific constraints.
 
-~~~~ ascii-art
-POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/basic.http}
 ~~~~
-~~~~ json
-{::include-fold ./json/basic.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="basic.json"}
+{: sourcecode-markers="false" sourcecode-name="basic.http"}
 
 ## Path Computation with transient state {#transient-state-example}
 
@@ -1849,61 +1843,37 @@ This example uses the path computation RPC defined in this document to request t
 
 In this case, the TE Tunnel has only one primary path with no specific constraints.
 
-~~~~ ascii-art
-POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/transient-state.http}
 ~~~~
-~~~~ json
-{::include-fold ./json/transient-state.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="transient-state.json"}
+{: sourcecode-markers="false" sourcecode-name="transient-state.http"}
 
 ## Path Computation with Global Path Constraint {#global-path-constraint-example}
 
 This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.3 of !I-D.ietf-teas-yang-te}}. The 'named path constraint' is created in section 12.2 of {{!I-D.ietf-teas-yang-te}} applies to this path computation request.
 
-~~~~ ascii-art
-POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/global-path-constraint.http}
 ~~~~
-~~~~ json
-{::include-fold ./json/global-path-constraint.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="global-path-constraint.json"}
+{: sourcecode-markers="false" sourcecode-name="global-path-constraint.http"}
 
 ## Path Computation with Per-tunnel Path Constraint {#tunnel-path-constraint-example}
 
 This example uses the path computation RPC defined in this document to request the computation of the path for the tunnel defined in {{Section 12.4 of !I-D.ietf-teas-yang-te}}, using a per tunnel path constraint.
 
-~~~~ ascii-art
-POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/tunnel-path-constraint.http}
 ~~~~
-~~~~ json
-{::include-fold ./json/tunnel-path-constraint.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="tunnel-path-constraint.json"}
+{: sourcecode-markers="false" sourcecode-name="tunnel-path-constraint.http"}
 
 ## Path Computation result
 
 This example reports the output of the path computation RPC request described in {{tunnel-path-constraint-example}}.
 
-~~~~ ascii-art
-HTTP/1.1 200 OK
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/computed-path.http}
 ~~~~
-~~~~ json
-{::include-fold ./json/computed-path.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="computed-path.json"}
+{: sourcecode-markers="false" sourcecode-name="computed-path.http"}
 
 ## Path Computation with Primary and Secondary Paths
 
@@ -1914,17 +1884,10 @@ These examples consider the cases where:
 - primary and reverse paths are bidirectional (example-3);
 - primary and reverse paths are unidirectional and co-routed (example-4).
 
-~~~~ ascii-art
-POST /restconf/operations/ietf-te:tunnels-path-compute HTTP/1.1
-Host: example.com
-Content-Type: application/yang-data+json
-
+~~~~ http-message
+{::include-fold ./restconf/primary-secondary-paths.http}
 ~~~~
-
-~~~~ json
-{::include-fold ./json/primary-secondary-paths.json}
-~~~~
-{: sourcecode-markers="false" sourcecode-name="primary-secondary-paths.json"}
+{: sourcecode-markers="false" sourcecode-name="primary-secondary-paths.http"}
 
 # Acknowledgments
 {:numbered="false"}

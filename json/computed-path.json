@@ -1,5 +1,5 @@
 {
-  "ietf-te:output": {
+  "ietf-te:tunnels-path-compute": {
     "path-compute-result": {
       "ietf-te-path-computation:response": [
         {
@@ -7,18 +7,18 @@
           "computed-paths-properties": {
             "computed-path-properties": [
               {
-                "k-index": "1",
+                "k-index": 1,
                 "path-properties": {
                   "path-route-objects": {
                     "path-route-object": [
                       {
-                        "index": "1",
+                        "index": 1,
                         "numbered-node-hop": {
                           "node-id": "192.0.2.2"
                         }
                       },
                       {
-                        "index": "2",
+                        "index": 2,
                         "numbered-node-hop": {
                           "node-id": "192.0.2.4"
                         }
