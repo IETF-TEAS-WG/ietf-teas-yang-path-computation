@@ -5,14 +5,14 @@
 Traffic Engineering Architecture and Signaling              I. Busi, Ed.
 Internet-Draft                                       Huawei Technologies
 Intended status: Standards Track                         S. Belotti, Ed.
-Expires: 15 June 2027                                              Nokia
+Expires: 19 June 2027                                              Nokia
                                                      O. Gonzalez de Dios
                                                               Telefonica
                                                                A. Sharma
                                                                   Google
                                                                   Y. Shi
                                                             China Unicom
-                                                        12 December 2026
+                                                        16 December 2026
 
 
            A YANG Data Model for requesting path computation
@@ -75,7 +75,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 15 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -1843,7 +1843,6 @@ Table of Contents
    references to one or more primary paths which can use it as a
    candidate secondary path:
 
-       |  |  |        |  +-- secondary-path
        |  |  |        |  +-- secondary-path
        |  |  |        |     ...
        |  |  |        |     +-- primary-path-ref* []
