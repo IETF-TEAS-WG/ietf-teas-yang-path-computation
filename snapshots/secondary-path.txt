@@ -1,5 +1,4 @@
     |  |  |        |  +-- secondary-path
-    |  |  |        |  +-- secondary-path
     |  |  |        |     ...
     |  |  |        |     +-- primary-path-ref* []
     |  |  |        |        +-- (primary-path-exist)
