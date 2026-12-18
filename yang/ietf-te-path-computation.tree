@@ -336,14 +336,14 @@ module: ietf-te-path-computation
     |  |        |     +--:(generic)
     |  |        |        +-- generic?   int32
     |  |        +-- range-bitmap?   yang:hex-string
-    |  +-- requested-metrics* [metric-type]
+    |  +-- requested-metric* [metric-type]
     |  |  +-- metric-type    identityref
     |  +-- return-srlgs?                         boolean
     |  +-- return-affinities?                    boolean
     |  +-- requested-state!
     |     +-- timer?            uint16
     |     +-- transaction-id?   string
-    +-- tunnel-attributes* [tunnel-name]
+    +-- tunnel-attributes-set* [tunnel-name]
     |  +-- tunnel-name               string
     |  +-- encoding?                 identityref
     |  +-- switching-type?           identityref
@@ -395,7 +395,7 @@ module: ietf-te-path-computation
     |     |  |  +-- name              tunnel-ref
     |     |  |  +-- encoding?         identityref
     |     |  |  +-- switching-type?   identityref
-    |     |  +-- dependency-tunnel-attributes* [name]
+    |     |  +-- dependency-tunnel-attributes-set* [name]
     |     |     +-- name              leafref
     |     |     +-- encoding?         identityref
     |     |     +-- switching-type?   identityref
@@ -419,7 +419,7 @@ module: ietf-te-path-computation
        +-- svec
        |  +-- relaxable?      boolean
        |  +-- disjointness?   te-path-disjointness
-       |  +-- request-id*     uint32
+       |  +-- request-id*     leafref
        +-- svec-constraints
        |  +-- path-metric-bound* [metric-type]
        |     +-- metric-type    identityref
@@ -433,7 +433,7 @@ module: ietf-te-path-computation
        |     +-- usage    identityref
        |     +-- names*   string
        +-- exclude-objects
-       |  +-- excludes* []
+       |  +-- exclude-object* []
        |     +-- (type)?
        |        +--:(numbered-node-hop)
        |        |  +-- numbered-node-hop

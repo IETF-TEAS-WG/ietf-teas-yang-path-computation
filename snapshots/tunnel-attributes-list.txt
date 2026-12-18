@@ -1,23 +1,32 @@
-    +-- tunnel-attributes* [tunnel-name]
+    +-- tunnel-attributes-set* [tunnel-name]
     |  +-- tunnel-name               string
     |  +-- encoding?                 identityref
     |  +-- switching-type?           identityref
-    |  +-- source?                   te-types:te-node-id
-    |  +-- destination?              te-types:te-node-id
-    |  +-- src-tunnel-tp-id?         binary
-    |  +-- dst-tunnel-tp-id?         binary
+    |  +-- source
+    |  |  +-- node-id?        nw:node-id
+    |  |  +-- te-node-id?     te-types:te-node-id
+    |  |  +-- tunnel-tp-id?   binary
+    |  +-- destination
+    |  |  +-- node-id?        nw:node-id
+    |  |  +-- te-node-id?     te-types:te-node-id
+    |  |  +-- tunnel-tp-id?   binary
     |  +-- bidirectional?            boolean
     |  +-- association-objects
     |  |  ...
     |  +-- protection-type?          identityref
     |  +-- restoration-type?         identityref
     |  +-- restoration-scheme?       identityref
+    |  +-- network-id?               nw:network-id
     |  +-- te-topology-identifier
     |  |  +-- provider-id?   te-global-id
     |  |  +-- client-id?     te-global-id
     |  |  +-- topology-id?   te-topology-id
     |  +-- te-bandwidth
     |  |  ...
+    |  +-- link-protection?          identityref
+    |  +-- setup-priority?           uint8
+    |  +-- hold-priority?            uint8
+    |  +-- signaling-type?           identityref
     |  +-- link-protection?          identityref
     |  +-- setup-priority?           uint8
     |  +-- hold-priority?            uint8
